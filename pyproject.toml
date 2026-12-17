@@ -1,0 +1,15 @@
+[project]
+name = "recipe"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "kagglehub[hf-datasets]>=1.0.3",
+    "openai>=3.70.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "tiktoken>=0.14.0",
+    "utils>=1.0.2",
+]

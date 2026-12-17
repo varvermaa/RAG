@@ -1,0 +1,14 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.env
+
+# Large generated file (187 MB, over GitHub's 100 MB limit). Rebuild with: uv run src/ingest.py
+data/embedded_recipes.json
+
+# Virtual environments
+.venv
