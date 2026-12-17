@@ -1,5 +1,7 @@
 # Vanilla RAG
 
+> **Authorship:** most of the code in this repo is human-written. Claude was used as a tutor and reviewer, and for a few small edits (the pydantic config in `schema.py`, `.gitignore`, packaging metadata and this README). Commits that include AI-made changes carry a `Co-Authored-By` trailer.
+
 A basic retrieval-augmented generation (RAG) recipe chatbot over ~5,900 Indian recipes.
 It compares three retrievers behind the same interface:
 
