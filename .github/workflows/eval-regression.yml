@@ -1,0 +1,22 @@
+name: Eval regression (fast checks)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stable-questions:
+    name: Stable golden-set questions still pass
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      # reads log.jsonl only: no API key, no embeddings needed
+      - name: Run fast checks
+        run: uv run --only-group dev pytest -q

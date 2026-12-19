@@ -13,3 +13,8 @@ dependencies = [
     "tiktoken>=0.14.0",
     "utils>=1.0.2",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

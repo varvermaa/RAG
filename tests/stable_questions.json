@@ -1,0 +1,27 @@
+{
+  "baseline_version": "v2_g2",
+  "k": 5,
+  "rule": "recipe questions: first right recipe at rank 1 and every expected recipe found (RR = 1, recall = 1). cuisine questions: right cuisine at rank 1 (cuisine RR = 1).",
+  "stable": {
+    "exact": ["q01", "q08", "q11", "q12", "q13", "q14", "q15"],
+    "inferred": ["q06", "q07", "q09", "q16", "q18", "q19", "q20"],
+    "typo": ["q21", "q22", "q23"],
+    "cuisine": ["q24", "q25", "q26", "q27", "q28", "q29"],
+    "cuisine_mismatch": ["q37", "q38", "q39"]
+  },
+  "known_failures": {
+    "q02": "typo, no tomato soup in top 10",
+    "q04": "right recipe at rank 4",
+    "q10": "Chettinad biryani missing (needs ingredient filter)",
+    "q17": "Arancini at rank 3 (needs cuisine filter)",
+    "q30": "Shandong recipe at rank 2 (needs cuisine filter)",
+    "q31": "cook time ignored (needs time filter)",
+    "q32": "not scored yet (needs ingredient rule)",
+    "q33": "not scored yet (needs ingredient rule)",
+    "q03": "out of scope, no refusal yet",
+    "q05": "out of scope, no refusal yet",
+    "q34": "no eel recipe, no refusal yet",
+    "q35": "no such recipe, no refusal yet",
+    "q36": "out of scope, no refusal yet"
+  }
+}
