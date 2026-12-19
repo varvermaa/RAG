@@ -47,8 +47,8 @@ def select_bm_retriever(input):
         top_val = '\n'.join([f"'score =' {i}, {chunks[i].TranslatedRecipeName}, {chunks[i].Cleaned_Ingredients}, {chunks[i].Cuisine}, {chunks[i].TranslatedInstructions}" for i in top])
         return top_val
 
-def load_embedded():
-    with open("data/embedded_recipes.json","r") as f:
+def load_embedded(link):
+    with open(link,"r") as f:
         data_json = json.load(f)
         return data_json
 
@@ -64,9 +64,9 @@ def select_embedding_retriever(input,data,k):
 
     buffer = []
     for i in scores_sort:
-        val = f"{format_text(RecipeChunk(**data[i]))}"
-        buffer.append(val)
-    buffer = '\n\n'.join(buffer)
+    #     val = f"{format_text(RecipeChunk(**data[i]))}"
+        buffer.append({**data[i], "score": float(scores[i])})   # copy + similarity score, shared data stays untouched
+    # buffer = '\n\n'.join(buffer)
     return buffer
 
 

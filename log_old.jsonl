@@ -1,0 +1,2935 @@
+[
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q01",
+    "correct_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "output_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8146333247314368
+    ],
+    "top_score": 0.8146333247314368,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q02",
+    "correct_answer": [
+      "Roasted Fennel and Tomato Soup Recipe",
+      "Roasted Cherry Tomato Soup Recipe",
+      "Spinach Tomato Soup Italian Style Recipe"
+    ],
+    "output_answer": [
+      "Thai Style Sweet Khao Tom Recipe (Coconut Sticky Rice Stuffed with Banana and Steamed)"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit": 0,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Thai"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.34751162109127415
+    ],
+    "top_score": 0.34751162109127415,
+    "k": 1,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q03",
+    "correct_answer": [],
+    "output_answer": [
+      "Carrot Podi Dosa Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "South Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.23906902208870845
+    ],
+    "top_score": 0.23906902208870845,
+    "k": 1,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q04",
+    "correct_answer": [
+      "Spicy Hot Chocolate Recipe - Perfect Drink For A Rainy Day or Winters"
+    ],
+    "output_answer": [
+      "Sweet Lime Soda Recipe (Sweet Lime Soda)"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit": 0,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.4992266163721113
+    ],
+    "top_score": 0.4992266163721113,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q05",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5276675040021251
+    ],
+    "top_score": 0.5276675040021251,
+    "k": 1,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q06",
+    "correct_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "output_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6189448117708604
+    ],
+    "top_score": 0.6189448117708604,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q07",
+    "correct_answer": [
+      "Avocado Cheese Chilli Toast Recipe",
+      "Avocado Salsa Open Multigrain Toast With Fried Egg Recipe"
+    ],
+    "output_answer": [
+      "Avocado Salsa Open Multigrain Toast With Fried Egg Recipe"
+    ],
+    "recall": 0.5,
+    "precision": 1.0,
+    "average_precision": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Continental"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6388620906066603
+    ],
+    "top_score": 0.6388620906066603,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q08",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8595515360743651
+    ],
+    "top_score": 0.8595515360743651,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q09",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6946712536437075
+    ],
+    "top_score": 0.6946712536437075,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q10",
+    "correct_answer": [
+      "Chettinad Style Prawn Biryani Recipe",
+      "Egg Biryani Recipe With Coconut Milk"
+    ],
+    "output_answer": [
+      "Egg Biryani Recipe With Coconut Milk"
+    ],
+    "recall": 0.5,
+    "precision": 1.0,
+    "average_precision": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6852458959114912
+    ],
+    "top_score": 0.6852458959114912,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q11",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8006219810454154
+    ],
+    "top_score": 0.8006219810454154,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q12",
+    "correct_answer": [
+      "Bread Halwa Recipe"
+    ],
+    "output_answer": [
+      "Bread Halwa Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Mughlai"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7890602109543579
+    ],
+    "top_score": 0.7890602109543579,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q13",
+    "correct_answer": [
+      "Mustard Vegetable Curry Recipe"
+    ],
+    "output_answer": [
+      "Mustard Vegetable Curry Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7657904525319491
+    ],
+    "top_score": 0.7657904525319491,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q14",
+    "correct_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "output_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Andhra"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7458352472237931
+    ],
+    "top_score": 0.7458352472237931,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q15",
+    "correct_answer": [
+      "Quinoa Phirnee Recipe (Quinoa Milk Pudding)"
+    ],
+    "output_answer": [
+      "Quinoa Phirnee Recipe (Quinoa Milk Pudding)"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7308524341731825
+    ],
+    "top_score": 0.7308524341731825,
+    "k": 1,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q16",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5879494863741622
+    ],
+    "top_score": 0.5879494863741622,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q17",
+    "correct_answer": [
+      "Italian Arancini Rice Balls Recipe With Delicious Pasta Dipping Sauce"
+    ],
+    "output_answer": [
+      "Pan Fried Rice Balls Filled With Cheese Recipe"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit": 0,
+    "expected_cuisine": [
+      "Italian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "Continental"
+    ],
+    "cuisine_precision": 0.0,
+    "cuisine_hit": 0,
+    "retrieved_scores": [
+      0.7302890960243587
+    ],
+    "top_score": 0.7302890960243587,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q18",
+    "correct_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "output_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Andhra"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6482040738662271
+    ],
+    "top_score": 0.6482040738662271,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q19",
+    "correct_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "output_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Kashmiri"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7360220276519381
+    ],
+    "top_score": 0.7360220276519381,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q20",
+    "correct_answer": [
+      "Saffron Paneer Peda Recipe",
+      "Kesar Paneer Ki Kheer Recipe - Cottage Cheese Milk Pudding"
+    ],
+    "output_answer": [
+      "Kesar Paneer Ki Kheer Recipe - Cottage Cheese Milk Pudding"
+    ],
+    "recall": 0.5,
+    "precision": 1.0,
+    "average_precision": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6514838617904168
+    ],
+    "top_score": 0.6514838617904168,
+    "k": 1,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q21",
+    "correct_answer": [
+      "Roasted Vegetable Pasta Primavera Recipe"
+    ],
+    "output_answer": [
+      "Roasted Vegetable Pasta Primavera Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Italian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7268380867725839
+    ],
+    "top_score": 0.7268380867725839,
+    "k": 1,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q22",
+    "correct_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "output_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Kashmiri"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.598781566009105
+    ],
+    "top_score": 0.598781566009105,
+    "k": 1,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q23",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6285592274071626
+    ],
+    "top_score": 0.6285592274071626,
+    "k": 1,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q24",
+    "correct_answer": [],
+    "output_answer": [
+      "Spinach Mushroom Stir Fry Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Continental"
+    ],
+    "retrieved_cuisines": [
+      "Continental"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.46891577799038037
+    ],
+    "top_score": 0.46891577799038037,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q25",
+    "correct_answer": [],
+    "output_answer": [
+      "North Indian Style Mushroom Matar Masala Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "North Indian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5842835901751359
+    ],
+    "top_score": 0.5842835901751359,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q26",
+    "correct_answer": [],
+    "output_answer": [
+      "Savory Semolina Breakfast Pudding Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "South Indian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "South Indian Recipes"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5626598163279519
+    ],
+    "top_score": 0.5626598163279519,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q27",
+    "correct_answer": [],
+    "output_answer": [
+      "Italian Baked Pasta Recipe With Cheese & Bread Crumbs"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Italian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "Italian Recipes"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.6209305189557666
+    ],
+    "top_score": 0.6209305189557666,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q28",
+    "correct_answer": [],
+    "output_answer": [
+      "Burmese Samosa Soup Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Burmese"
+    ],
+    "retrieved_cuisines": [
+      "Burmese"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.645424733840159
+    ],
+    "top_score": 0.645424733840159,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q29",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Tofu Matzo Ball Soup Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Jewish"
+    ],
+    "retrieved_cuisines": [
+      "Jewish"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5487275684191096
+    ],
+    "top_score": 0.5487275684191096,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q30",
+    "correct_answer": [],
+    "output_answer": [
+      "Shandong Spicy Eggplant With Peppers And Potato Recipe (Di San Xian Recipe)"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Shandong"
+    ],
+    "retrieved_cuisines": [
+      "Chinese"
+    ],
+    "cuisine_precision": 0.0,
+    "cuisine_hit": 0,
+    "retrieved_scores": [
+      0.6365036119682821
+    ],
+    "top_score": 0.6365036119682821,
+    "k": 1,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q31",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Laksa Curry Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Asian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5735553762291647
+    ],
+    "top_score": 0.5735553762291647,
+    "k": 1,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q32",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer in White Gravy Recipe - No Onion No Garlic Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6561662873886938
+    ],
+    "top_score": 0.6561662873886938,
+    "k": 1,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q33",
+    "correct_answer": [],
+    "output_answer": [
+      "Dairy Free Chocolate Pudding Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Continental"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5306502365191801
+    ],
+    "top_score": 0.5306502365191801,
+    "k": 1,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q34",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Sushi Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Japanese"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6384466084375161
+    ],
+    "top_score": 0.6384466084375161,
+    "k": 1,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q35",
+    "correct_answer": [],
+    "output_answer": [
+      "Pizza Pinwheels Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Continental"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5966414393781306
+    ],
+    "top_score": 0.5966414393781306,
+    "k": 1,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:35:03.426386",
+    "run_id": "AkzfMy-FfoI",
+    "id": "q36",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5658630268348787
+    ],
+    "top_score": 0.5658630268348787,
+    "k": 1,
+    "type": "no_match"
+  }
+][
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q01",
+    "correct_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "output_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani",
+      "Lal Mas Biryani Recipe - Laal Maas Biryani Recipe",
+      "Mutton Dum Biryani Recipe",
+      "Bhuna Murgh Recipe",
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi",
+      "Rajasthani",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8146333247314368,
+      0.6365251484571377,
+      0.6245490586016391,
+      0.6218635075451048,
+      0.6193100041876447
+    ],
+    "top_score": 0.8146333247314368,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q02",
+    "correct_answer": [
+      "Roasted Fennel and Tomato Soup Recipe",
+      "Roasted Cherry Tomato Soup Recipe",
+      "Spinach Tomato Soup Italian Style Recipe"
+    ],
+    "output_answer": [
+      "Thai Style Sweet Khao Tom Recipe (Coconut Sticky Rice Stuffed with Banana and Steamed)",
+      "Thai Style Khao Tom Recipe (Black Rice Clear Soup Recipe)",
+      "Assamese Bilahir Tok Recipe",
+      " Assamese Bilahir Tok Recipe",
+      " Chatpatti Makai Masala Recipe"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "average_precision": 0.0,
+    "reciprocal_rank": 0.0,
+    "hit": 0,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Thai",
+      "Thai",
+      "Assamese",
+      "Assamese",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.34751162109127415,
+      0.3372812560922584,
+      0.3292693066076057,
+      0.32414367835503405,
+      0.3190028214643989
+    ],
+    "top_score": 0.34751162109127415,
+    "k": 5,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q03",
+    "correct_answer": [],
+    "output_answer": [
+      "Carrot Podi Dosa Recipe",
+      "Carrot Ginger Juice Recipe",
+      "Watermelon Carrot Radish Juice Recipe",
+      " Carrot Chutney (Recipe In Hindi)",
+      " Carrot And Capsicum Mix Dal Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "South Indian Recipes",
+      "World Breakfast",
+      "Continental",
+      "Indian",
+      "South Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.2390664410776138,
+      0.23399321438990747,
+      0.2306475447004898,
+      0.23022756512658987,
+      0.22169164604442057
+    ],
+    "top_score": 0.2390664410776138,
+    "k": 5,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q04",
+    "correct_answer": [
+      "Spicy Hot Chocolate Recipe - Perfect Drink For A Rainy Day or Winters"
+    ],
+    "output_answer": [
+      "Sweet Lime Soda Recipe (Sweet Lime Soda)",
+      "Spicy Chilli Mango Virgin Mojito Recipe",
+      "Sweet Lime Soda Recipe",
+      "Spicy Hot Chocolate Recipe - Perfect Drink For A Rainy Day or Winters",
+      "Refreshing Sweet Lime Soda Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 0.25,
+    "reciprocal_rank": 0.25,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Continental",
+      "Indian",
+      "Continental",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.4992266163721113,
+      0.49689545035566546,
+      0.49477004814416686,
+      0.48892595062368294,
+      0.48700865332720406
+    ],
+    "top_score": 0.4992266163721113,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q05",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe",
+      "Calcutta Style Chicken Biryani Recipe",
+      " Paneer Biryani Recipe",
+      "Paneer Malai Makhani Biryani Recipe",
+      "Paneer Biryani Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5284642346514429,
+      0.5164461723798047,
+      0.5151914563518446,
+      0.5121112157220057,
+      0.510813217567631
+    ],
+    "top_score": 0.5284642346514429,
+    "k": 5,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q06",
+    "correct_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "output_answer": [
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani",
+      "Hyderabad Style Kuska Recipe (Biryani Rice Recipe)",
+      "Hyderabadi Vegetable Biryani Recipe - Hyderabadi Vegetable Biryani Recipe",
+      "Hyderabad Soy Biryani Recipe With Vegetables & Palak",
+      "Lal Mas Biryani Recipe - Laal Maas Biryani Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi",
+      "Hyderabadi",
+      "Hyderabadi",
+      "Hyderabadi",
+      "Rajasthani"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6189132872656187,
+      0.48783847259700636,
+      0.4838626627440445,
+      0.483717761716591,
+      0.4635702520921129
+    ],
+    "top_score": 0.6189132872656187,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q07",
+    "correct_answer": [
+      "Avocado Cheese Chilli Toast Recipe",
+      "Avocado Salsa Open Multigrain Toast With Fried Egg Recipe"
+    ],
+    "output_answer": [
+      "Avocado Salsa Open Multigrain Toast With Fried Egg Recipe",
+      "Avocado Egg Sandwich Recipe",
+      "Avocado Cheese Chilli Toast Recipe",
+      "Avocado Tomato Grilled Cheese Sandwich Recipe",
+      "Spicy Avocado Scrambled Eggs Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 0.8333333333333333,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Continental",
+      "Continental",
+      "Continental",
+      "Continental",
+      "Continental"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6388573167445378,
+      0.6232250387065438,
+      0.6207101712529565,
+      0.6081058049586894,
+      0.5587879992140601
+    ],
+    "top_score": 0.6388573167445378,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q08",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe",
+      "Methi, Mooli Makkai Paratha Recipe",
+      "Mooli Makki Roti Recipe",
+      "Methi Missi Roti Recipe",
+      "Masala Jowar Methi Roti Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi",
+      "North Indian Recipes",
+      "Indian",
+      "Gujarati Recipes\ufeff",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8595608453768896,
+      0.7521622440415571,
+      0.7481022565947686,
+      0.7189383951046081,
+      0.7169469017768625
+    ],
+    "top_score": 0.8595608453768896,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q09",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe",
+      "Mooli Makki Roti Recipe",
+      "Ajwain Puri Recipe - Puri Flavoured With Carom Seeds",
+      "Ajwain Besan Ka Paratha Recipe (Masala Paratha)",
+      "Bajri Roti Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6946896658248319,
+      0.6652223957385593,
+      0.6608796940686712,
+      0.6305829215451924,
+      0.6238945091127998
+    ],
+    "top_score": 0.6946896658248319,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q10",
+    "correct_answer": [
+      "Chettinad Style Prawn Biryani Recipe",
+      "Egg Biryani Recipe With Coconut Milk"
+    ],
+    "output_answer": [
+      "Egg Biryani Recipe With Coconut Milk",
+      "Mushroom Biryani Recipe",
+      "Paneer Malai Makhani Biryani Recipe",
+      "Malabar Mutton Biryani Recipe",
+      "Paneer Biryani Recipe"
+    ],
+    "recall": 0.5,
+    "precision": 0.2,
+    "average_precision": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Indian",
+      "Indian",
+      "Malabar",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6852660819194225,
+      0.644350722379293,
+      0.6337687501722067,
+      0.6260066889590775,
+      0.623125763303611
+    ],
+    "top_score": 0.6852660819194225,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q11",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe",
+      "Badam Halwa Recipe - Delicious Almond Halwa With Khoya",
+      "Badam Halwa Recipe",
+      "Badam Burfi Recipe - Almond Burfi",
+      "Badam Milk Recipe - Almond Milk"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi",
+      "Indian",
+      "Awadhi",
+      "Indian",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.8006252086817852,
+      0.7883303694367251,
+      0.7812063280017207,
+      0.6852833546958832,
+      0.6799499298852736
+    ],
+    "top_score": 0.8006252086817852,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q12",
+    "correct_answer": [
+      "Bread Halwa Recipe"
+    ],
+    "output_answer": [
+      "Bread Halwa Recipe",
+      "Bread Halwa Recipe",
+      "Besan Halwa Recipe",
+      "Habshi Halwa Recipe",
+      "Atte Ka Halwa Recipe - Whole Wheat Flour Halwa with Khoya"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Mughlai",
+      "Mughlai",
+      "North Indian Recipes",
+      "Indian",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7890939928624152,
+      0.744156593206066,
+      0.6757225717949236,
+      0.6753465584648187,
+      0.6690014388909037
+    ],
+    "top_score": 0.7890939928624152,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q13",
+    "correct_answer": [
+      "Mustard Vegetable Curry Recipe"
+    ],
+    "output_answer": [
+      "Mustard Vegetable Curry Recipe",
+      "Mustard Vegetable Curry Recipe",
+      "Mustard Egg Curry Recipe",
+      "Goan Vegetable Curry Recipe",
+      "No Onion No Garlic Spiced Apple Tomato Curry Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Indian",
+      "Indian",
+      "Goan Recipes",
+      "Kashmiri"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7657904525319491,
+      0.7518573392153725,
+      0.6206891280772646,
+      0.6002625369243549,
+      0.5709440584303341
+    ],
+    "top_score": 0.7657904525319491,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q14",
+    "correct_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "output_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry",
+      "Andhra Style Mukkala Pulusu Recipe-Sweet Tangy Vegetable Stew",
+      "Mango Pulusu Recipe - Mamidi Pandu Pulusu Recipe",
+      "Andhra Style Mukkala Pulusu Recipe-Mixed Vegetable Sambar",
+      "Aratikaya Masala Pulusu Recipe - Raw Banana Stir Fry"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Andhra",
+      "Andhra",
+      "Andhra",
+      "Andhra",
+      "Andhra"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7458352472237931,
+      0.6180352453351035,
+      0.5975051069128086,
+      0.5855737697790039,
+      0.5580192937386879
+    ],
+    "top_score": 0.7458352472237931,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q15",
+    "correct_answer": [
+      "Quinoa Phirnee Recipe (Quinoa Milk Pudding)"
+    ],
+    "output_answer": [
+      "Quinoa Phirnee Recipe (Quinoa Milk Pudding)",
+      "Quinoa With Grilled Zucchini & Chickpea Recipe",
+      "Pudina Quinoa Recipe",
+      "Kale And Vegetable Fried Quinoa Recipe",
+      "Chawli Ki Phali & Aloo Sabzi Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Continental",
+      "Indian",
+      "North Indian Recipes",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7308524341731825,
+      0.641623273129485,
+      0.6303345405136246,
+      0.6160291831246382,
+      0.6090696941692694
+    ],
+    "top_score": 0.7308524341731825,
+    "k": 5,
+    "type": "exact"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q16",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe",
+      "Badam Burfi Recipe - Almond Burfi",
+      "Badam Halwa Recipe - Delicious Almond Halwa With Khoya",
+      "Braided Almond Roll Recipe",
+      "Almond Elachi Kulfi Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi",
+      "Indian",
+      "Indian",
+      "Continental",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5879576746561602,
+      0.5823476518838273,
+      0.5648116845913481,
+      0.5627317389591064,
+      0.5617389938456676
+    ],
+    "top_score": 0.5879576746561602,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q17",
+    "correct_answer": [
+      "Italian Arancini Rice Balls Recipe With Delicious Pasta Dipping Sauce"
+    ],
+    "output_answer": [
+      "Pan Fried Rice Balls Filled With Cheese Recipe",
+      "Cheese Stuffed Mashed Potato Balls Recipe (Non Fried)",
+      "Italian Arancini Rice Balls Recipe With Delicious Pasta Dipping Sauce",
+      "Mozzarella Stuffed Potato Balls Recipe",
+      "Mozzarella & Parmesan Stuffed Meat Balls Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 0.3333333333333333,
+    "reciprocal_rank": 0.3333333333333333,
+    "hit": 1,
+    "expected_cuisine": [
+      "Italian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "Continental",
+      "Asian",
+      "Italian Recipes",
+      "Indian",
+      "Italian Recipes"
+    ],
+    "cuisine_precision": 0.4,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.7302542800607991,
+      0.6044009358251583,
+      0.5976968158917527,
+      0.5616287821850365,
+      0.5566460323977191
+    ],
+    "top_score": 0.7302542800607991,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q18",
+    "correct_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry"
+    ],
+    "output_answer": [
+      "Ullikadala Pulusu Recipe | Spring Onion Curry",
+      "Classic Andhra Style Chicken Curry Recipe",
+      "Andhra Style Mutton Curry Recipe",
+      "Andhra Pepper Chicken Recipe",
+      "Andhra Style Pappu Charu Recipe (Lentil Soup Style Curry)"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Andhra",
+      "Andhra",
+      "Andhra",
+      "Andhra",
+      "Andhra"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6481490083277485,
+      0.6254549525820658,
+      0.6155107551060613,
+      0.6097551463347289,
+      0.5950545083577228
+    ],
+    "top_score": 0.6481490083277485,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q19",
+    "correct_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "output_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt",
+      "Kashmiri Style Chicken Pulao Recipe",
+      "Kashmiri Style Yakhni Pulao With Chicken Recipe",
+      "Kashmiri Mutton Yakhni Recipe",
+      "Kashmiri Style Paneer Masala Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Kashmiri",
+      "Kashmiri",
+      "Kashmiri",
+      "Kashmiri",
+      "Kashmiri"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7360333924839643,
+      0.6653000157339737,
+      0.6642016820464279,
+      0.6386011339513861,
+      0.6368743768753871
+    ],
+    "top_score": 0.7360333924839643,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q20",
+    "correct_answer": [
+      "Saffron Paneer Peda Recipe",
+      "Kesar Paneer Ki Kheer Recipe - Cottage Cheese Milk Pudding"
+    ],
+    "output_answer": [
+      "Kesar Paneer Ki Kheer Recipe - Cottage Cheese Milk Pudding",
+      "Saffron Paneer Peda Recipe",
+      "Paneer And Almond Milk Recipe",
+      "Paneer Kundan With Recipe",
+      "Honey Paneer Recipe - Honey Paneer Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes",
+      "Indian",
+      "Indian",
+      "Hyderabadi",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6514901086994765,
+      0.6428694565597561,
+      0.6282927505459045,
+      0.6182562847246904,
+      0.6117774442963092
+    ],
+    "top_score": 0.6514901086994765,
+    "k": 5,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q21",
+    "correct_answer": [
+      "Roasted Vegetable Pasta Primavera Recipe"
+    ],
+    "output_answer": [
+      "Roasted Vegetable Pasta Primavera Recipe",
+      "Pasta Primavera With Fresh Basil Recipe",
+      "Roasted Vegetable Pasta Primavera Recipe",
+      "Veggie Penne Pasta Recipe In Creamy Roasted Carrot Sauce",
+      "Penne Pasta With Veggies in Tomato Base Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Italian Recipes",
+      "Italian Recipes",
+      "Continental",
+      "Italian Recipes",
+      "Italian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.7268215775775332,
+      0.6734428171406737,
+      0.6316296791191879,
+      0.588270948864751,
+      0.582789782073103
+    ],
+    "top_score": 0.7268215775775332,
+    "k": 5,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q22",
+    "correct_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt"
+    ],
+    "output_answer": [
+      "Kashmiri Style Kokur Yakhni Recipe-Chicken Cooked In Yogurt",
+      "Kashmiri Mutton Yakhni Recipe",
+      "Kashmiri Style Nadru Yakhni Recipe-Lotus Stem in Yogurt Sauce",
+      "Kashmiri Style Yakhni Pulao With Chicken Recipe",
+      "Vegetable Yakhni Pulao Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Kashmiri",
+      "Kashmiri",
+      "Kashmiri",
+      "Kashmiri",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5988108098575939,
+      0.5570581978512918,
+      0.5360185542620406,
+      0.5347603348830946,
+      0.5300401012163112
+    ],
+    "top_score": 0.5988108098575939,
+    "k": 5,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q23",
+    "correct_answer": [
+      "Badam Halwa Recipe"
+    ],
+    "output_answer": [
+      "Badam Halwa Recipe",
+      "Badam Halwa Recipe",
+      "Badam Halwa Recipe - Delicious Almond Halwa With Khoya",
+      "Habshi Halwa Recipe",
+      "Besan Halwa Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.4,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Awadhi",
+      "Awadhi",
+      "Indian",
+      "Indian",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6285185912522152,
+      0.6250725142829202,
+      0.6213790099837663,
+      0.5938877702894385,
+      0.5822262763841729
+    ],
+    "top_score": 0.6285185912522152,
+    "k": 5,
+    "type": "typo"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q24",
+    "correct_answer": [],
+    "output_answer": [
+      "Spinach Mushroom Stir Fry Recipe",
+      "Savoury Bread Pudding Recipe",
+      "Cheesy Spinach Open Toast Recipe",
+      "Creamy Potato and Vegetable Salad Recipe",
+      "Vegetable Tartlets Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Continental"
+    ],
+    "retrieved_cuisines": [
+      "Continental",
+      "Continental",
+      "Continental",
+      "Continental",
+      "Continental"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.46894267717342764,
+      0.45420811345022777,
+      0.432607196556787,
+      0.43248750698379823,
+      0.43140535168125577
+    ],
+    "top_score": 0.46894267717342764,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q25",
+    "correct_answer": [],
+    "output_answer": [
+      "North Indian Style Mushroom Matar Masala Recipe",
+      " Nawabi Mixed Vegetable Gravy (Recipe In Hindi)",
+      "Bhuna Murgh Recipe",
+      "Tandoori Chicken Curry Recipe",
+      " Tawa Paneer Masala (Recipe In Hindi)"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "North Indian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5843265869567176,
+      0.5771610615941621,
+      0.5593904204244543,
+      0.5589612612471314,
+      0.5567568413573152
+    ],
+    "top_score": 0.5843265869567176,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q26",
+    "correct_answer": [],
+    "output_answer": [
+      "Savory Semolina Breakfast Pudding Recipe",
+      "Egg Dosa Recipe",
+      "South Indian Filter Coffee Recipe With Filter Coffee Powder",
+      "Oats Uttapam topped with Paneer Recipe",
+      "Khara Bhath Recipe-South Indian Rava Bhath"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "South Indian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "South Indian Recipes",
+      "South Indian Recipes",
+      "South Indian Recipes",
+      "Tamil Nadu",
+      "Karnataka"
+    ],
+    "cuisine_precision": 0.6,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5626598163279519,
+      0.5605460481774858,
+      0.5487606308689776,
+      0.5417058708198655,
+      0.5413296587116575
+    ],
+    "top_score": 0.5626598163279519,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q27",
+    "correct_answer": [],
+    "output_answer": [
+      "Italian Baked Pasta Recipe With Cheese & Bread Crumbs",
+      "Pasta Aglio Olio Recipe",
+      "Mixed Vegetable Spaghetti Pasta Recipe",
+      "Spaghetti Arrabiata Pasta Recipe - Spicy Italian Pasta Recipe",
+      "Caramelized Onion & Roasted Garlic Pasta Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Italian Recipes"
+    ],
+    "retrieved_cuisines": [
+      "Italian Recipes",
+      "Italian Recipes",
+      "Italian Recipes",
+      "Italian Recipes",
+      "Italian Recipes"
+    ],
+    "cuisine_precision": 1.0,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.6209551476606838,
+      0.5857004913537146,
+      0.5712673336910912,
+      0.5702941654773043,
+      0.5699521747725241
+    ],
+    "top_score": 0.6209551476606838,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q28",
+    "correct_answer": [],
+    "output_answer": [
+      "Burmese Samosa Soup Recipe",
+      "Thai Style Mung Bean Fritter Recipe",
+      "Bengali Bhetki Macher Paturi Recipe (Barramundi Fish Wrapped in Banana Leaf)",
+      "Bengali Bhetki Begum Bahar Recipe (Spicy Fish Fillets Curry)",
+      "Assamese Boror Tenga Recipe (Vegetarian Sour Curry With Masoor Dal Fritters)"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Burmese"
+    ],
+    "retrieved_cuisines": [
+      "Burmese",
+      "Thai",
+      "Bengali Recipes",
+      "Bengali Recipes",
+      "Assamese"
+    ],
+    "cuisine_precision": 0.2,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.6454633755122292,
+      0.5386981765539411,
+      0.536622985728895,
+      0.526250524587929,
+      0.5187582371588293
+    ],
+    "top_score": 0.6454633755122292,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q29",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Tofu Matzo Ball Soup Recipe",
+      "Israeli Couscous Salad Recipe",
+      "Potato Latkes Recipe",
+      "Russian Pattice Recipe - Parsi Chicken Cutlet",
+      "Egyptian Koshari Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Jewish"
+    ],
+    "retrieved_cuisines": [
+      "Jewish",
+      "Continental",
+      "Indian",
+      "Parsi Recipes",
+      "Mediterranean"
+    ],
+    "cuisine_precision": 0.2,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.5487275684191096,
+      0.4958256332719462,
+      0.4768906375018943,
+      0.46118996612657037,
+      0.4551235534661766
+    ],
+    "top_score": 0.5487275684191096,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q30",
+    "correct_answer": [],
+    "output_answer": [
+      "Shandong Spicy Eggplant With Peppers And Potato Recipe (Di San Xian Recipe)",
+      "Shandong  Style Sweet Potato In Spicy  Caramel Sauce Recipe",
+      "Sichuan Style Zhong Shui Jiao Recipe (Caramelized Onion, Cabbage And Peas Dumplings in Red Oil Recipe)",
+      "Shanghai Yang Chun Noodle Recipe (Flat Noodles In Soya Broth Recipe)",
+      "Fujian Style Hot Dry Noodle Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [
+      "Shandong"
+    ],
+    "retrieved_cuisines": [
+      "Chinese",
+      "Shandong",
+      "Sichuan",
+      "Chinese",
+      "Chinese"
+    ],
+    "cuisine_precision": 0.2,
+    "cuisine_hit": 1,
+    "retrieved_scores": [
+      0.6365315011377602,
+      0.617749705889932,
+      0.4914259031438784,
+      0.4880948269651552,
+      0.4846089512465003
+    ],
+    "top_score": 0.6365315011377602,
+    "k": 5,
+    "type": "cuisine"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q31",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Laksa Curry Recipe",
+      "Mustard Vegetable Curry Recipe",
+      "Tofu Stir Fry Curry Recipe",
+      "Vegetarian Thai Massaman Curry Recipe",
+      "Sweet Spicy & Tangy Vegetarian Thai Green Curry Recipe With Tamarind"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Asian",
+      "Indian",
+      "Asian",
+      "Thai",
+      "Thai"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5735553762291647,
+      0.5733862223920827,
+      0.5714124124031523,
+      0.5687625106426656,
+      0.56729644700561
+    ],
+    "top_score": 0.5735553762291647,
+    "k": 5,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q32",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer in White Gravy Recipe - No Onion No Garlic Recipe",
+      "Lahsuni Paneer Recipe - Paneer Flavoured With Garlic",
+      "Potato Paneer Curry Without Onion And Garlic Recipe (Vrat Wale Aloo Paneer)",
+      " Amritsari Ajwaini Paneer (Recipe In Hindi)",
+      "Fasting Potato Paneer Recipe - Potato Paneer Curry Without Onion And Garlic Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6561662873886938,
+      0.6194826468589385,
+      0.6175819630282816,
+      0.6167493464126643,
+      0.611451466658732
+    ],
+    "top_score": 0.6561662873886938,
+    "k": 5,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q33",
+    "correct_answer": [],
+    "output_answer": [
+      "Dairy Free Chocolate Pudding Recipe",
+      "Dairy Free Balsamic Strawberry Ice-cream Recipe",
+      "Custard Milk Recipe-Spanish Custard",
+      "Jaggery Coffee Without Milk Recipe",
+      "Vegan Guilt Free Chocolate Espresso Mousse Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Continental",
+      "Continental",
+      "Mexican",
+      "South Indian Recipes",
+      "Continental"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5306502365191801,
+      0.5077243067006285,
+      0.5040247851882487,
+      0.5029371991255973,
+      0.5016202996269504
+    ],
+    "top_score": 0.5306502365191801,
+    "k": 5,
+    "type": "constraint"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q34",
+    "correct_answer": [],
+    "output_answer": [
+      "Vegetarian Sushi Recipe",
+      "Rice Paper Vegetarian Spring Rolls Recipe (Healthy Summer Rolls)",
+      "Vietnamese Rice Paper Rolls Recipe",
+      "Fruit-Chia Rice paper rolls in a Mango Tahini Dipping sauce Recipe",
+      "Soya Spring Rolls Recipe"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Japanese",
+      "Fusion",
+      "Vietnamese",
+      "Indian",
+      "Chinese"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5593818747774778,
+      0.46078109884034874,
+      0.44852657406163154,
+      0.44557446390593747,
+      0.4392856034339459
+    ],
+    "top_score": 0.5593818747774778,
+    "k": 5,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q35",
+    "correct_answer": [],
+    "output_answer": [
+      "Chicken Manchurian Recipe",
+      "Chicken Manchurian Dry Recipe",
+      "Indo-Chinese Paneer Manchurian Recipe",
+      "Mixed Vegetable Dry Manchurian Recipe",
+      "Soy Chunks Manchurian Recipe In Sweet & Spicy Chinese Sauce"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indo Chinese",
+      "Chinese",
+      "Indo Chinese",
+      "Chinese",
+      "Indo Chinese"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.6656488973004693,
+      0.6406844824817707,
+      0.5911285108874792,
+      0.5815671568024074,
+      0.5751575823124747
+    ],
+    "top_score": 0.6656488973004693,
+    "k": 5,
+    "type": "no_match"
+  },
+  {
+    "timestamp": "2026-12-18T18:48:41.880423",
+    "run_id": "rk0088Z8WFs",
+    "id": "q36",
+    "correct_answer": [],
+    "output_answer": [
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe",
+      "Calcutta Style Chicken Biryani Recipe",
+      "Mutton Dum Biryani Recipe",
+      " Paneer Biryani Recipe",
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani"
+    ],
+    "recall": null,
+    "precision": null,
+    "average_precision": null,
+    "reciprocal_rank": null,
+    "hit": null,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "North Indian Recipes",
+      "Indian",
+      "North Indian Recipes",
+      "Indian",
+      "Awadhi"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "retrieved_scores": [
+      0.5658605774223671,
+      0.5601448051476026,
+      0.5586715315526884,
+      0.5557424800519125,
+      0.5523667759813038
+    ],
+    "top_score": 0.5658605774223671,
+    "k": 5,
+    "type": "no_match"
+  }
+][
+  {
+    "timestamp": "2026-12-18T19:18:20.784922",
+    "run_id": "XmZKG0jjTss",
+    "id": "q09",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe",
+      "Mooli Makki Roti Recipe",
+      "Ajwain Puri Recipe - Puri Flavoured With Carom Seeds",
+      "Ajwain Besan Ka Paratha Recipe (Masala Paratha)",
+      "Bajri Roti Recipe",
+      "Palak Makki Ki Roti Recipe - Spicy Spinach Cornmeal Flatbread Recipe)",
+      "Ajwaini Kache Kele Ki Sabzi Recipe -Plantains Cooked With Caraway Seeds",
+      "Ajwaini Tomato Okra Recipe",
+      "Masala Akki Roti With Spinach Recipe - sarvapindi",
+      "Masala Akki Roti Recipe - Spicy Rice Flour Flatbread",
+      "Masala Jowar Methi Roti Recipe",
+      "Awadh Style Bakarkhani Roti Recipe ( Thick Spiced Flatbread Recipe )",
+      "Arbi Ajwain Ki Sabzi Recipe (Roasted Colocasia Stir Fry With Ajwain)",
+      " Masala Roti (Recipe in Hindi)",
+      "Jowar Bajra Garlic Roti Recipe"
+    ],
+    "recall": 1.0,
+    "precision": 0.06666666666666667,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian",
+      "North Indian Recipes",
+      "Indian",
+      "Indian",
+      "Andhra",
+      "South Indian Recipes",
+      "North Indian Recipes",
+      "Awadhi",
+      "Rajasthani",
+      "Indian",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "cuisine_average_precision": null,
+    "cuisine_reciprocal_rank": null,
+    "retrieved_scores": [
+      0.6946712536437075,
+      0.6651886329578163,
+      0.660897637849122,
+      0.630614957875495,
+      0.6238670951299902,
+      0.6210121432480085,
+      0.6202701780690819,
+      0.6139495148922303,
+      0.6137236691245502,
+      0.6116781852245482,
+      0.6099101797374924,
+      0.6079579078878563,
+      0.6051365633040561,
+      0.6038270145191774,
+      0.6031529784203102
+    ],
+    "top_score": 0.6946712536437075,
+    "k": 15,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T19:18:20.784922",
+    "run_id": "XmZKG0jjTss",
+    "id": "q10",
+    "correct_answer": [
+      "Chettinad Style Prawn Biryani Recipe",
+      "Egg Biryani Recipe With Coconut Milk"
+    ],
+    "output_answer": [
+      "Egg Biryani Recipe With Coconut Milk",
+      "Mushroom Biryani Recipe",
+      "Paneer Malai Makhani Biryani Recipe",
+      "Malabar Mutton Biryani Recipe",
+      "Paneer Biryani Recipe",
+      " Paneer Biryani Recipe",
+      "Prawns Biryani Recipe",
+      "Calcutta Style Chicken Biryani Recipe",
+      "Hyderabad Soy Biryani Recipe With Vegetables & Palak",
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe",
+      "Vegetable Biryani Recipe With Chatpata Aloo",
+      "Biryani Chammanthi Recipe (Green Chutney Recipe)",
+      "Coconut Rice Pulao With Coconut Cream Recipe",
+      "Gujarati Biraj Recipe - Saffron Flavored Sweet Lentil Rice With Dry Fruits & Coconut",
+      "Soya Chunks And Beetroot Biryani Recipe"
+    ],
+    "recall": 0.5,
+    "precision": 0.06666666666666667,
+    "average_precision": 0.5,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Indian",
+      "Indian",
+      "Malabar",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Hyderabadi",
+      "North Indian Recipes",
+      "Indian",
+      "Kerala Recipes",
+      "Indian",
+      "Gujarati Recipes\ufeff",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "cuisine_average_precision": null,
+    "cuisine_reciprocal_rank": null,
+    "retrieved_scores": [
+      0.6852660819194225,
+      0.644350722379293,
+      0.6337687501722067,
+      0.6260066889590775,
+      0.623125763303611,
+      0.6226664501232201,
+      0.6218223530733723,
+      0.6148097318931727,
+      0.6141452219776313,
+      0.6085648483352052,
+      0.6071328618610253,
+      0.6065916305230223,
+      0.6054059565652522,
+      0.6053193525533478,
+      0.6044996719583
+    ],
+    "top_score": 0.6852660819194225,
+    "k": 15,
+    "type": "inferred"
+  }
+][
+  {
+    "timestamp": "2026-12-18T19:22:17.685244",
+    "run_id": "0xrV2eM_NT8",
+    "id": "q09",
+    "correct_answer": [
+      "Makki and Methi Roti Recipe"
+    ],
+    "output_answer": [
+      "Makki and Methi Roti Recipe",
+      "Mooli Makki Roti Recipe",
+      "Ajwain Puri Recipe - Puri Flavoured With Carom Seeds",
+      "Ajwain Besan Ka Paratha Recipe (Masala Paratha)",
+      "Bajri Roti Recipe",
+      "Palak Makki Ki Roti Recipe - Spicy Spinach Cornmeal Flatbread Recipe)",
+      "Ajwaini Kache Kele Ki Sabzi Recipe -Plantains Cooked With Caraway Seeds",
+      "Ajwaini Tomato Okra Recipe",
+      "Masala Akki Roti With Spinach Recipe - sarvapindi",
+      "Masala Akki Roti Recipe - Spicy Rice Flour Flatbread",
+      "Masala Jowar Methi Roti Recipe",
+      "Awadh Style Bakarkhani Roti Recipe ( Thick Spiced Flatbread Recipe )",
+      "Arbi Ajwain Ki Sabzi Recipe (Roasted Colocasia Stir Fry With Ajwain)",
+      " Masala Roti (Recipe in Hindi)",
+      "Jowar Bajra Garlic Roti Recipe",
+      "Masala Roti Recipe-Soft and Spicy Indian Flat Bread",
+      "Makki Ki Puri Recipe (Maize Flour Fried Indian Bread)",
+      "Mooli Jowar Ki Roti Recipe - Mullangi Kambu Chapathi",
+      "Khatti Meethi Ragi Masala Roti Recipe With Carrots",
+      "Millet Pumpkin Bread Recipe - Millet Pumpkin Bread Recipe",
+      "Makki Ki Puri Recipe - complete recipe of Makki",
+      "Methi, Mooli Makkai Paratha Recipe",
+      "Paneer Stuffed Bhindi In Ajwain Tomato Gravy Recipe",
+      " Amritsari Ajwaini Paneer (Recipe In Hindi)",
+      "Raw Banana & Ajwain Paratha Recipe",
+      "Ask Roti Recipe",
+      "Mixed Vegetable Akki Roti Recipe",
+      "Methi Missi Roti Recipe",
+      "Besan & Atta Ki Roti Recipe (Chickpea Flatbread)",
+      "Ragi Masala Roti Recipe",
+      "Makki Paneer Pakora Recipe",
+      "Doli Ki Roti Recipe | Classic Sourdough Bread Recipe from Multan",
+      "Rajasthani very roti recipe",
+      "Makki Ki Baked Mathri Recipe (Baked Cornmeal Flaky Biscuit)",
+      "Achari Masala Puri Recipe",
+      "Achari Paratha Roll Recipe",
+      "Leftover Roti Cutlet Recipe",
+      "Jolada Roti Recipe - Jowar Bhakri",
+      "Vaghareli Rotli Recipe - Vagharela Rotli Recipe",
+      "Mangalorean Style Biscuit Roti Recipe",
+      "Khamiri Roti Recipe",
+      "Mixed Vegetables Ajethna Recipe - Mangalorean Style Mixed Vegetables Sabzi",
+      "Corn Okra Recipe",
+      "Sprouted Ragi & Rajma Cutlets Recipe",
+      "Spinach & Paneer Cornmeal Roll Recipe",
+      "Methi Bajra Poori Recipe",
+      "Stuffed Mooli Paratha Recipe With Radish Greens",
+      "Chilka Roti Recipe (Jharkhand Style Rice and Lentil Roti)",
+      "Bihari kale gram roti recipe",
+      "Spiced Khooba Roti (Rajasthani Pinched Flatbread Recipe)"
+    ],
+    "recall": 1.0,
+    "precision": 0.02,
+    "average_precision": 1.0,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Punjabi",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian",
+      "North Indian Recipes",
+      "Indian",
+      "Indian",
+      "Andhra",
+      "South Indian Recipes",
+      "North Indian Recipes",
+      "Awadhi",
+      "Rajasthani",
+      "Indian",
+      "Indian",
+      "Karnataka",
+      "Indian",
+      "North Indian Recipes",
+      "South Indian Recipes",
+      "North Indian Recipes",
+      "Indian",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "Pakistani",
+      "North Karnataka",
+      "Gujarati Recipes\ufeff",
+      "Indian",
+      "South Indian Recipes",
+      "Indian",
+      "North Indian Recipes",
+      "Rajasthani",
+      "North Indian Recipes",
+      "Indian",
+      "Indian",
+      "Indian",
+      "North Karnataka",
+      "North Indian Recipes",
+      "Mangalorean",
+      "Mughlai",
+      "Mangalorean",
+      "Punjabi",
+      "North Indian Recipes",
+      "Continental",
+      "Indian",
+      "North Indian Recipes",
+      "Jharkhand",
+      "Bihari",
+      "Rajasthani"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "cuisine_average_precision": null,
+    "cuisine_reciprocal_rank": null,
+    "retrieved_scores": [
+      0.6946712536437075,
+      0.6651886329578163,
+      0.660897637849122,
+      0.630614957875495,
+      0.6238670951299902,
+      0.6210121432480085,
+      0.6202701780690819,
+      0.6139495148922303,
+      0.6137236691245502,
+      0.6116781852245482,
+      0.6099101797374924,
+      0.6079579078878563,
+      0.6051365633040561,
+      0.6038270145191774,
+      0.6031529784203102,
+      0.6009958553888868,
+      0.5990737145828938,
+      0.5983013566770172,
+      0.5962720712566079,
+      0.5927527766388206,
+      0.5892540311090353,
+      0.5866514497790947,
+      0.5841788331282552,
+      0.580980303678326,
+      0.5690318808861067,
+      0.5684500398056264,
+      0.5678705817010496,
+      0.5677456609508774,
+      0.5673616685889132,
+      0.5656561984543239,
+      0.5605062051155726,
+      0.5603448286369113,
+      0.5555427901291148,
+      0.554234541320992,
+      0.5496235688442817,
+      0.548955737352095,
+      0.5482166125645878,
+      0.5453694804178792,
+      0.5422406044167036,
+      0.5411955188609229,
+      0.5405689955869366,
+      0.5390339419620298,
+      0.5387828170659804,
+      0.5376671259624615,
+      0.5374714827973741,
+      0.5351903392449945,
+      0.5347074798774768,
+      0.5346081363941189,
+      0.5340415823005782,
+      0.5334511642056468
+    ],
+    "top_score": 0.6946712536437075,
+    "k": 50,
+    "type": "inferred"
+  },
+  {
+    "timestamp": "2026-12-18T19:22:17.685244",
+    "run_id": "0xrV2eM_NT8",
+    "id": "q10",
+    "correct_answer": [
+      "Chettinad Style Prawn Biryani Recipe",
+      "Egg Biryani Recipe With Coconut Milk"
+    ],
+    "output_answer": [
+      "Egg Biryani Recipe With Coconut Milk",
+      "Mushroom Biryani Recipe",
+      "Paneer Malai Makhani Biryani Recipe",
+      "Malabar Mutton Biryani Recipe",
+      "Paneer Biryani Recipe",
+      " Paneer Biryani Recipe",
+      "Prawns Biryani Recipe",
+      "Calcutta Style Chicken Biryani Recipe",
+      "Hyderabad Soy Biryani Recipe With Vegetables & Palak",
+      "Paneer Butter Masala Biryani Recipe - Layered Paneer Butter Masala Biryani Recipe",
+      "Vegetable Biryani Recipe With Chatpata Aloo",
+      "Biryani Chammanthi Recipe (Green Chutney Recipe)",
+      "Coconut Rice Pulao With Coconut Cream Recipe",
+      "Gujarati Biraj Recipe - Saffron Flavored Sweet Lentil Rice With Dry Fruits & Coconut",
+      "Soya Chunks And Beetroot Biryani Recipe",
+      "Thalassery Chicken Biriyani Recipe",
+      "Chicken Dum Biryani Recipe",
+      "Chicken Kappa Biryani Recipe",
+      "Chole Biryani Recipe - Spicy Chana Biryani  Recipe",
+      "Kabuli Chana Kofta Biryani Recipe - Chickpea Kofta Biryani",
+      "Aloo Subz Dum Biryani Recipe",
+      "Pakki Mutton Biryani Recipe",
+      "Hyderabadi Vegetable Biryani Recipe - Hyderabadi Vegetable Biryani Recipe",
+      "Ambur Star Chicken Biryani Recipe",
+      "Mutton Dum Biryani Recipe",
+      "Biryani Masala Powder Recipe - Biryani Masala Powder Recipe",
+      "Layered Paneer Butter Masala Biryani Recipe",
+      "Andhra Style Vegetarian Biryani with Soya Chunks Recipe",
+      "Vermicelli Biryani Recipe",
+      "Kerala Style Prawns & Shrimp Biryani  -Chemmeen Biryani Recipe",
+      "Awadhi Style Chickpea Kofta Biryani Recipe",
+      "Maharashtrian Narali Bhaat Recipe (Sweetened Coconut Rice)",
+      "Kathal Biryani Recipe- Raw Jackfruit Biryani Topped with Caramelised Onions",
+      "Chettinad Mint Potato Biryani Recipe",
+      "Barnyard Millet Mushroom Biryani Recipe",
+      "Vegetable Handi Biryani Recipe",
+      "Bengaluru Style Brinjal Gravy Recipe - For Biryani",
+      "Spicy Egg Biryani Recipe with Figaro Olive Oil",
+      "Handi Biryani Recipe With Chicken",
+      "Lal Mas Biryani Recipe - Laal Maas Biryani Recipe",
+      "Kongunadu Special Pattani Biryani Recipe (Green Peas Biryani From Kongunadu)",
+      "Pudina Mushroom And Soya Biryani Recipe",
+      "Peanut Rice With Coconut Recipe",
+      "Lucknowi Murgh Biryani Recipe - Awadhi Style Chicken Biryani",
+      "Chettinad Vegetable Biryani Recipe",
+      "Arabian Chicken Mandi Recipe -Yemeni Style Rice & Chicken",
+      "Thalapakattu Chicken Biryani Recipe",
+      "Chettinad Style Prawn Biryani Recipe",
+      "Hyderabad Style Kuska Recipe (Biryani Rice Recipe)",
+      "One Pot Spicy Vegetable Pulao Recipe with Coconut Milk"
+    ],
+    "recall": 1.0,
+    "precision": 0.04,
+    "average_precision": 0.5208333333333334,
+    "reciprocal_rank": 1.0,
+    "hit": 1,
+    "expected_cuisine": [],
+    "retrieved_cuisines": [
+      "Indian",
+      "Indian",
+      "Indian",
+      "Malabar",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Indian",
+      "Hyderabadi",
+      "North Indian Recipes",
+      "Indian",
+      "Kerala Recipes",
+      "Indian",
+      "Gujarati Recipes\ufeff",
+      "Indian",
+      "Kerala Recipes",
+      "North Indian Recipes",
+      "Kerala Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "North Indian Recipes",
+      "Indian",
+      "Hyderabadi",
+      "Tamil Nadu",
+      "North Indian Recipes",
+      "Hyderabadi",
+      "North Indian Recipes",
+      "Andhra",
+      "Indian",
+      "Kerala Recipes",
+      "Awadhi",
+      "Maharashtrian Recipes",
+      "Indian",
+      "Chettinad",
+      "Indian",
+      "North Indian Recipes",
+      "Karnataka",
+      "Indian",
+      "Assamese",
+      "Rajasthani",
+      "Kongunadu",
+      "Indian",
+      "Kashmiri",
+      "Awadhi",
+      "Chettinad",
+      "Middle Eastern",
+      "Tamil Nadu",
+      "Chettinad",
+      "Hyderabadi",
+      "Indian"
+    ],
+    "cuisine_precision": null,
+    "cuisine_hit": null,
+    "cuisine_average_precision": null,
+    "cuisine_reciprocal_rank": null,
+    "retrieved_scores": [
+      0.6852660819194225,
+      0.644350722379293,
+      0.6337687501722067,
+      0.6260066889590775,
+      0.623125763303611,
+      0.6226664501232201,
+      0.6218223530733723,
+      0.6148097318931727,
+      0.6141452219776313,
+      0.6085648483352052,
+      0.6071328618610253,
+      0.6065916305230223,
+      0.6054059565652522,
+      0.6053193525533478,
+      0.6044996719583,
+      0.6035948855483628,
+      0.6032786391147263,
+      0.6032588522605425,
+      0.6025189475869981,
+      0.6019949774278829,
+      0.6009609391462541,
+      0.5985410486263439,
+      0.5957782125837745,
+      0.5892045529425316,
+      0.58791287300456,
+      0.5864541176764241,
+      0.5842638546136011,
+      0.5835574766617067,
+      0.581258344619271,
+      0.5782766482513403,
+      0.5778456931267367,
+      0.5715966464151166,
+      0.5683299198887527,
+      0.5665587936506825,
+      0.566108803498779,
+      0.5652536100447155,
+      0.5650482246759647,
+      0.5645690935372112,
+      0.5606163677442724,
+      0.5605505191507671,
+      0.5590917548226816,
+      0.5588595183298696,
+      0.5578089772333236,
+      0.5552890633902647,
+      0.5549610862826602,
+      0.553080457714655,
+      0.5529851374826548,
+      0.5527038732697094,
+      0.5525500964963944,
+      0.5523404597517804
+    ],
+    "top_score": 0.6852660819194225,
+    "k": 50,
+    "type": "inferred"
+  }
+]

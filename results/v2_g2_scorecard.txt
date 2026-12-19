@@ -1,0 +1,67 @@
+# v2_g2 scorecard: embedding retriever (v1) on golden_set_v2 (39 questions), k=1,5,10
+# primary = recall, MAP, MRR; secondary = hit_rate, precision
+# cuisine AP uses the recipe AP rule (each expected cuisine counted once, / number expected)
+
+=== v2_g2: all questions (metrics x k) ===
+                           1      5      10
+n       questions          39     39     39
+        recipe_scored      24     24     24
+        cuisine_scored     11     11     11
+recipe  recall          0.758  0.938  0.938
+        MAP             0.758  0.872  0.872
+        MRR             0.875  0.899  0.899
+        hit_rate        0.875  0.958  0.958
+        precision       0.875  0.292  0.150
+cuisine recall          0.818  1.000  1.000
+        MAP             0.818  0.894  0.894
+        MRR             0.818  0.894  0.894
+        hit_rate        0.818  1.000  1.000
+        precision       0.818  0.545  0.473
+
+=== v2_g2, k=1: by type (metrics x type) ===
+                       constraint cuisine cuisine_mismatch  exact inferred no_match   typo
+n       questions               3       7                3      7       10        5      4
+        recipe_scored           0       0                3      7       10        0      4
+        cuisine_scored          0       7                3      0        1        0      0
+recipe  recall                  -       -            0.833  1.000    0.570        -  0.750
+        MAP                     -       -            0.833  1.000    0.570        -  0.750
+        MRR                     -       -            1.000  1.000    0.800        -  0.750
+        hit_rate                -       -            1.000  1.000    0.800        -  0.750
+        precision               -       -            1.000  1.000    0.800        -  0.750
+cuisine recall                  -   0.857            1.000      -    0.000        -      -
+        MAP                     -   0.857            1.000      -    0.000        -      -
+        MRR                     -   0.857            1.000      -    0.000        -      -
+        hit_rate                -   0.857            1.000      -    0.000        -      -
+        precision               -   0.857            1.000      -    0.000        -      -
+
+=== v2_g2, k=5: by type (metrics x type) ===
+                       constraint cuisine cuisine_mismatch  exact inferred no_match   typo
+n       questions               3       7                3      7       10        5      4
+        recipe_scored           0       0                3      7       10        0      4
+        cuisine_scored          0       7                3      0        1        0      0
+recipe  recall                  -       -            1.000  1.000    0.950        -  0.750
+        MAP                     -       -            1.000  1.000    0.792        -  0.750
+        MRR                     -       -            1.000  1.000    0.858        -  0.750
+        hit_rate                -       -            1.000  1.000    1.000        -  0.750
+        precision               -       -            0.267  0.286    0.320        -  0.250
+cuisine recall                  -   1.000            1.000      -    1.000        -      -
+        MAP                     -   0.929            1.000      -    0.333        -      -
+        MRR                     -   0.929            1.000      -    0.333        -      -
+        hit_rate                -   1.000            1.000      -    1.000        -      -
+        precision               -   0.600            0.467      -    0.400        -      -
+
+=== v2_g2, k=10: by type (metrics x type) ===
+                       constraint cuisine cuisine_mismatch  exact inferred no_match   typo
+n       questions               3       7                3      7       10        5      4
+        recipe_scored           0       0                3      7       10        0      4
+        cuisine_scored          0       7                3      0        1        0      0
+recipe  recall                  -       -            1.000  1.000    0.950        -  0.750
+        MAP                     -       -            1.000  1.000    0.792        -  0.750
+        MRR                     -       -            1.000  1.000    0.858        -  0.750
+        hit_rate                -       -            1.000  1.000    1.000        -  0.750
+        precision               -       -            0.133  0.143    0.170        -  0.125
+cuisine recall                  -   1.000            1.000      -    1.000        -      -
+        MAP                     -   0.929            1.000      -    0.333        -      -
+        MRR                     -   0.929            1.000      -    0.333        -      -
+        hit_rate                -   1.000            1.000      -    1.000        -      -
+        precision               -   0.557            0.367      -    0.200        -      -

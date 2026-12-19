@@ -1,0 +1,55 @@
+
+k = 1
+v0
+
+q02: typo fail
+q04: inference fail 
+q5: need meta data filtering 
+q07: adjust K based on output expected. for example k= 1 and expeced output pool is = 2 then these should be only considered for atlest k = 2.
+q17: missed italian; ranking problem and not a retirval problem 
+q30: the anwer based on recipie name was correct but the cuisine was wrong : can update the code to update both cusine and name as a combination
+q31: the retived recipie failed the minute level threshold
+q34: check other k iterations if we get more options 
+q36: there is no info of this being the best restuaraunt 
+
+k = 5 v1
+
+q02: typo fail
+q4: correct answer ranked at 4 with score = .5  :Ranking
+q5: need META data filtering 
+q6: refuse to comapre : META data filtering
+q10: missed Chettinad Style Prawn Biryani Recipe, retry with 10  :Ranking
+q17: 3rd rank:  italian; ranking problem and not a retirval problem :Ranking
+q30: correct answer rank is 2 :Ranking
+q31: META data filtering 
+q34: META data filtering for specific food 
+q35: META data filtering for specific food 
+q36:META data filtering for specific food 
+
+k = 15 v3  only for q10 : still no Chettinad Style Prawn Biryani Recipe
+k = 50 v4  only for q10 : Chettinad Style Prawn Biryani Recipe raned at 47 with score at .55 the top score was .66
+k= 5 v5 only for 17 : combining cuisine and dish name
+
+k = 1, 5, 10  v2_g2  (embedding retriever v1 on golden_set_v2, 39 questions)
+results saved: results/v2_g2_scorecard.txt
+
+primary metrics: recall, MAP, MRR   | diagnostics: hit rate, precision
+metric decisions:
+- AP = sum of precision at each correct rank / number of correct (expected) items. same rule for recipe and cuisine.
+- MAP over nDCG (kept MAP).
+- precision = matches / k. drops as k grows when few correct answers exist (1 correct, k=5 -> max 0.2).
+- MRR only sees the first correct answer; MAP sees all of them.
+- k < number of expected (q02 = 11 soups, q06 = 5) caps recall and MAP below 1. read with that in mind.
+
+baseline k=5:   recipe  recall .938  MAP .872  MRR .899
+                cuisine recall 1.00  MAP .894  MRR .894
+(k=10 same as k=5; k=1: recipe recall .758 MAP .758 MRR .875, cuisine .818 all three)
+
+weak spots k=5:
+- inferred cuisine MAP/MRR .33 : only 1 question (q17), first Italian at rank 3
+- inferred recipe MAP .792 MRR .858 : q04 rank 4, q17 rank 3
+- typo .75 at every k : q02 fails everywhere
+- cuisine_mismatch (q37-q39): true recipe at rank 1 in all 3 (score ~.70 vs ~.55 next); ranks 2-10 follow the wrong cuisine word
+- no_match + constraint (8 q) not scored yet
+
+next: deep dive what is happening
