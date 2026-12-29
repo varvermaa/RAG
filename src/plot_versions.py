@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 from storage import fetch
-from utils import CUISINE_METRICS, RECIPE_METRICS
+from scorecard import CUISINE_METRICS, RECIPE_METRICS
 
 VERSIONS = ["v2_g2", "v3_g2", "v4_g2_beta0.7"]
 TICKS = ["v2: VANILLA RAG\nembedding only", "v3\n+ strict filter", "v4: HYBRID RAG\nembedding + BM25"]

@@ -4,7 +4,8 @@ import pandas as pd
 
 from storage import fetch
 
-from eval import average_precision_at_k, read_golden_dataset
+from eval import read_golden_dataset
+from metrics import average_precision_at_k
 
 
 def scorecard(path="log.jsonl", run_id=None, by=("version", "k")):

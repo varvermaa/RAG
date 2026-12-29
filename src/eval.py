@@ -1,14 +1,14 @@
 from datetime import datetime
 import json
 import secrets
-from pathlib import Path
 
 from tqdm import tqdm
 
 from schema import EvalLog
 from storage import fetch, push
 
-from app import extract_filters
+from generate import extract_filters
+from metrics import recall_at_k, precision_at_k, average_precision_at_k, reciprocal_rank_at_k, hit_at_k
 from retrieve import select_embedding_retriever, select_filtered_retriever, select_hybrid_retriever
 
 
@@ -16,61 +16,9 @@ current_time = datetime.now()
 
 
 def read_golden_dataset(path: str = "data/golden_set.json"):
-    path = Path(fetch(path))
-    with open(path, "r", encoding="utf-8") as f:
+    with open(fetch(path), "r", encoding="utf-8") as f:
         gd = json.load(f)
         return gd
-
-
-def recall_at_k(retrieved, expected):
-    if not expected:
-        return None
-    exp = set(expected)
-    return len(exp & set(retrieved)) / len(exp)
-
-
-def precision_at_k(retrieved, expected):
-    if not expected or not retrieved:
-        return None
-    exp = set(expected)
-    return sum(1 for r in retrieved if r in exp) / len(retrieved)
-
-
-def average_precision_at_k(retrieved, expected):
-    if not expected:
-        return None
-    exp = set(expected)
-    seen = set()
-    hits = 0
-    total = 0.0
-    for rank, name in enumerate(retrieved, start=1):
-        if name in exp and name not in seen:
-            seen.add(name)
-            hits += 1
-            total += hits / rank
-    return total / len(exp)
-
-
-def reciprocal_rank_at_k(retrieved, expected):
-    if not expected:
-        return None
-    exp = set(expected)
-    for rank, name in enumerate(retrieved, start=1):
-        if name in exp:
-            return 1 / rank
-    return 0.0
-
-
-def hit_at_k(retrieved, expected):
-    if not expected:
-        return None
-    return 1 if set(expected) & set(retrieved) else 0
-
-
-def time_precision(results, max_minutes):
-    if not results:
-        return None
-    return sum(r["TotalTimeInMins"] <= max_minutes for r in results) / len(results)
 
 
 def simulation(data, k, version, path, retriever=select_embedding_retriever, **params):

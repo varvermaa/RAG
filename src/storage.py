@@ -1,10 +1,3 @@
-"""S3 storage for data, eval files and logs.
-
-fetch(path) returns a local copy of a project file, downloading it from S3 first
-if it is missing. push(path) uploads the local copy back to S3.
-Paths are relative to the project root, e.g. "data/indian_recipes.csv".
-"""
-
 from pathlib import Path
 
 import boto3
@@ -16,7 +9,7 @@ BUCKET = "recipe-rag-data-686333686193"
 REGION = "us-east-2"
 ROOT = Path(__file__).resolve().parents[1]
 
-# local path -> S3 key
+# data lives in S3, not git. local path -> S3 key
 KEYS = {
     "data/indian_recipes.csv": "raw/indian_recipes.csv",
     "data/embeddings.npy": "embeddings/embeddings.npy",
@@ -47,7 +40,7 @@ def _key(path):
 
 
 def fetch(path):
-    """Local path to the file, downloaded from S3 if not present."""
+    # download from S3 only when the local copy is missing
     rel, key = _key(path)
     local = ROOT / rel
     if not local.exists():
@@ -58,7 +51,7 @@ def fetch(path):
 
 
 def push(path):
-    """Upload the local file to S3 (bucket versioning keeps the old copy)."""
+    # bucket versioning keeps the old copy
     rel, key = _key(path)
     print(f"uploading s3://{BUCKET}/{key}")
     _s3().upload_file(str(ROOT / rel), BUCKET, key)
