@@ -50,11 +50,7 @@ def embedder(input, embedding_model):
 
 
 def save_embedded(records):
-    """Save vectors as float16 .npy (18 MB) and recipe fields as JSON, instead of one 196 MB JSON.
-
-    text-embedding-3-small returns float16-exact values, so float16 loses nothing.
-    The check below stops a future model whose values would be rounded.
-    """
+    # text-embedding-3-small returns float16-exact values, so float16 loses nothing (196 MB json -> 30 MB)
     original = np.array([r.pop("embedding") for r in records], dtype=np.float64)
     vectors = original.astype(np.float16)
     if not np.array_equal(vectors, original):
@@ -64,6 +60,16 @@ def save_embedded(records):
         json.dump(records, f)
     push(VECTORS)
     push(RECIPES)
+
+
+def load_embedded(vectors=VECTORS, recipes=RECIPES):
+    vecs = np.load(fetch(vectors)).astype(np.float64).tolist()
+    with open(fetch(recipes), "r") as f:
+        data = json.load(f)
+    assert len(data) == len(vecs), f"{len(data)} recipes but {len(vecs)} vectors"
+    for d, v in zip(data, vecs):
+        d["embedding"] = v
+    return data
 
 
 def build_embeddings():

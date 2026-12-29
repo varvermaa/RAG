@@ -3,7 +3,7 @@
 > **Authorship:** I designed the experiments, test questions and evaluation decisions. Claude wrote much of the filtering, hybrid search and comparison code with my direction, and acted as a tutor. Commits that include AI-made changes carry a `Co-Authored-By` trailer.
 
 A basic retrieval-augmented generation (RAG) recipe chatbot over ~5,900 Indian recipes.
-It starts as **Vanilla RAG** (v2: embedding search only) and grows into **Hybrid RAG** (v4: embedding + keyword search + metadata filters). Every version is scored on the same [39 test questions](data/golden_set_v2.json).
+It starts as **Vanilla RAG** (v2: embedding search only) and grows into **Hybrid RAG** (v4: embedding + keyword search + metadata filters). Every version is scored on the same 39 test questions (`golden_set_v2.json`, stored in S3).
 
 **Result:** hybrid search ranks the right recipe higher (MAP 0.872 → 0.908, MRR 0.899 → 0.938) at the cost of slightly lower recall (0.938 → 0.929).
 
@@ -34,13 +34,13 @@ Each search adds `weight / (c + rank)` points to a recipe, with `c = 10`. The we
 
 ## Results
 
-Top 5 results. "Right dish" covers the 24 questions with a known recipe, and "right cuisine" the 11 with a known cuisine.
+Top 5 results. "Right dish" covers the 24 questions with a known recipe, and "right cuisine" the 11 with a known cuisine. Precision divides by 5 even when fewer results come back, so a version can't score higher by returning less.
 
 | | Recall | Precision | MAP | MRR | Cuisine precision | Cuisine MRR |
 |---|---|---|---|---|---|---|
 | **v2 Vanilla RAG** | **0.938** | 0.292 | 0.872 | 0.899 | 0.545 | 0.894 |
-| v3 strict filter | 0.688 | 0.257 | 0.649 | 0.677 | **0.727** | 0.727 |
-| **v4 Hybrid RAG** | 0.929 | 0.292 | **0.908** | **0.938** | 0.564 | **0.955** |
+| v3 strict filter | 0.688 | 0.233 | 0.649 | 0.677 | 0.509 | 0.727 |
+| **v4 Hybrid RAG** | 0.929 | 0.292 | **0.908** | **0.938** | **0.564** | **0.955** |
 | Change, v2 to v4 | -0.008 | 0 | +0.037 | +0.038 | +0.018 | +0.061 |
 
 ### The trade-off: v2 vs v4
@@ -53,7 +53,7 @@ Top 5 results. "Right dish" covers the 24 questions with a known recipe, and "ri
 
 ### Why v3 failed
 
-The strict filter followed the rules but deleted right answers. Six questions went from rank 1 to not found. For example, "Lucknowi Murgh Biryani" was removed because the data labels it `Awadhi`, and a chicken in yogurt recipe was removed because it lists "curd".
+The strict filter followed the rules but deleted right answers. Six questions went from rank 1 to not found, and 3 cuisine questions got fewer than 5 results, which is why its cuisine precision is the lowest. For example, "Lucknowi Murgh Biryani" was removed because the data labels it `Awadhi`, and a chicken in yogurt recipe was removed because it lists "curd".
 
 v4 therefore removes recipes only for time limits and excluded ingredients. A cuisine or wanted ingredient adds points instead.
 
@@ -68,18 +68,25 @@ v4 therefore removes recipes only for time limits and excluded ingredients. A cu
 
 ## Setup
 
-1. Create a `.env` file with `OPENAI_API_KEY=...`
-2. Build the embeddings once (calls the OpenAI API, costs a small fee):
-   `uv run src/ingest.py`
-3. Print the version comparison and sample answers from the project root:
+1. Create a `.env` file with `OPENAI_API_KEY=...` and `AWS_PROFILE=...`
+2. Print the version comparison and sample answers from the project root:
    `uv run src/main.py`
-4. Redraw the chart:
+3. Redraw the chart:
    `uv run --with matplotlib src/plot_versions.py`
 
-Set `RUN_SIMULATION = True` in `src/main.py` to score a new version. This adds rows to `log.jsonl`.
+Set `RUN_SIMULATION = True` in `src/main.py` to score a new version. This adds rows to `log.jsonl` and uploads it to S3.
 
-`data/embedded_recipes.json` (187 MB) is not in the repo. Step 2 creates it.
+To rebuild the embeddings (calls the OpenAI API, costs a small fee): `uv run src/ingest.py`
 
 ## Data
 
-`data/indian_recipes.csv` comes from the Archana's Kitchen recipe dataset. Check its license before reuse.
+Data, test questions and logs are not in git. They live in a private S3 bucket, and `src/storage.py` downloads a file the first time the code needs it.
+
+| File | S3 key | What it is |
+|---|---|---|
+| `data/indian_recipes.csv` | `raw/` | The recipes (11 MB) |
+| `data/embeddings.npy`, `data/recipes.json` | `embeddings/` | Embeddings as float16 (18 MB) plus recipe fields (12 MB). The API returns float16-exact values, so nothing is lost compared with the old 196 MB JSON |
+| `data/golden_set_v2.json`, `tests/stable_questions.json` | `eval/` | Test questions and the questions CI protects |
+| `log.jsonl` | `logs/` | Every eval run. S3 versioning keeps each old copy |
+
+Without access to the bucket, `src/extract_data.py` downloads the source dataset from Kaggle. It comes from the Archana's Kitchen recipe dataset. Check its license before reuse.
