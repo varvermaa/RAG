@@ -4,7 +4,7 @@ from rank_bm25 import BM25Okapi
 from app import extract_filters
 from schema import QueryFilter
 
-from ingest import extract_data, create_chunks, format_text, embedder
+from ingest import extract_data, create_chunks, format_text, embedder, VECTORS, RECIPES
 
 import json
 
@@ -47,10 +47,15 @@ def select_bm_retriever(input):
         return top_val
 
 
-def load_embedded(link):
-    with open(fetch(link), "r") as f:
-        data_json = json.load(f)
-        return data_json
+def load_embedded(vectors=VECTORS, recipes=RECIPES):
+    """Recipes as dicts, each with its "embedding" list, same shape as the old embedded_recipes.json."""
+    vecs = np.load(fetch(vectors)).astype(np.float64).tolist()
+    with open(fetch(recipes), "r") as f:
+        data = json.load(f)
+    assert len(data) == len(vecs), f"{len(data)} recipes but {len(vecs)} vectors"
+    for d, v in zip(data, vecs):
+        d["embedding"] = v
+    return data
 
 
 def select_embedding_retriever(input, data, k):

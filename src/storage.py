@@ -8,6 +8,9 @@ Paths are relative to the project root, e.g. "data/indian_recipes.csv".
 from pathlib import Path
 
 import boto3
+from dotenv import load_dotenv
+
+load_dotenv()  # AWS_PROFILE lives in .env
 
 BUCKET = "recipe-rag-data-686333686193"
 REGION = "us-east-2"
@@ -16,7 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # local path -> S3 key
 KEYS = {
     "data/indian_recipes.csv": "raw/indian_recipes.csv",
-    "data/embedded_recipes.json": "embeddings/embedded_recipes.json",
+    "data/embedded_recipes.json": "embeddings/embedded_recipes.json",  # old format, kept for comparison
+    "data/embeddings.npy": "embeddings/embeddings.npy",
+    "data/recipes.json": "embeddings/recipes.json",
     "data/golden_set.json": "eval/golden_set.json",
     "data/golden_set_v2.json": "eval/golden_set_v2.json",
     "tests/stable_questions.json": "eval/stable_questions.json",

@@ -21,3 +21,5 @@ data/golden_set_v2.json
 tests/stable_questions.json
 log.jsonl
 log_old.jsonl
+data/embeddings.npy
+data/recipes.json

@@ -87,13 +87,13 @@ def print_answers(ids, data, k=5):
 
 
 if __name__ == "__main__":
-    RUN_SIMULATION = False
+    RUN_SIMULATION = True
     RUN_ANSWERS = True
     K = 5
     BETAS = [0.7]
     VERSIONS = {f"v5_g2_beta{beta}": beta for beta in BETAS}
 
-    data = load_embedded("data/embedded_recipes.json")
+    data = load_embedded()
 
     if RUN_SIMULATION:
         for version, beta in VERSIONS.items():

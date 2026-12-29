@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import numpy as np
 import pandas as pd
 from schema import RecipeChunk
 from pydantic import ValidationError
@@ -12,6 +13,9 @@ from storage import fetch, push
 
 load_dotenv()
 client = OpenAI()
+
+VECTORS = "data/embeddings.npy"  # float16 matrix, one row per recipe
+RECIPES = "data/recipes.json"  # recipe fields, same order as VECTORS
 
 
 def extract_data(url):
@@ -45,6 +49,23 @@ def embedder(input, embedding_model):
     return [item.embedding for item in response.data]
 
 
+def save_embedded(records):
+    """Save vectors as float16 .npy (18 MB) and recipe fields as JSON, instead of one 196 MB JSON.
+
+    text-embedding-3-small returns float16-exact values, so float16 loses nothing.
+    The check below stops a future model whose values would be rounded.
+    """
+    original = np.array([r.pop("embedding") for r in records], dtype=np.float64)
+    vectors = original.astype(np.float16)
+    if not np.array_equal(vectors, original):
+        raise ValueError("embeddings are not float16-exact: save them as float32 instead")
+    np.save(VECTORS, vectors)
+    with open(RECIPES, "w") as f:
+        json.dump(records, f)
+    push(VECTORS)
+    push(RECIPES)
+
+
 def build_embeddings():
     embedding_model = "text-embedding-3-small"
 
@@ -62,9 +83,7 @@ def build_embeddings():
         for c, v in zip(batch, vectors):
             c.embedding = v
 
-    with open("data/embedded_recipes.json", "w") as f:
-        json.dump([c.model_dump() for c in chunks], f)
-    push("data/embedded_recipes.json")
+    save_embedded([c.model_dump() for c in chunks])
 
 
 if __name__ == "__main__":
