@@ -12,3 +12,14 @@ data/embedded_recipes.json
 
 # Virtual environments
 .venv
+
+# Data, eval files and logs live in S3 (s3://recipe-rag-data-686333686193), see src/storage.py.
+# Code downloads a missing file on first use; eval runs upload log.jsonl after each run.
+data/indian_recipes.csv
+data/golden_set.json
+data/golden_set_v2.json
+tests/stable_questions.json
+log.jsonl
+log_old.jsonl
+data/embeddings.npy
+data/recipes.json

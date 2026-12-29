@@ -1,7 +1,6 @@
 import matplotlib.pyplot as plt
-import pandas as pd
 
-from utils import CUISINE_METRICS, RECIPE_METRICS
+from scorecard import CUISINE_METRICS, RECIPE_METRICS, load_log
 
 VERSIONS = ["v2_g2", "v3_g2", "v4_g2_beta0.7"]
 TICKS = ["v2: VANILLA RAG\nembedding only", "v3\n+ strict filter", "v4: HYBRID RAG\nembedding + BM25"]
@@ -10,7 +9,7 @@ INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 
 
 def load_scores(k=5, path="log.jsonl"):
-    df = pd.read_json(path, lines=True)
+    df = load_log(path)
     df = df[(df["k"] == k) & df["version"].isin(VERSIONS)]
     return df.drop_duplicates(["version", "id"], keep="last")
 

@@ -1,17 +1,17 @@
-from app import conversation, system_prompt_chat
+from generate import conversation, system_prompt_chat
 from retrieve import (
     select_static_retriever,
     select_bm_retriever,
-    load_embedded,
     select_embedding_retriever,
     select_filtered_retriever,
     select_hybrid_retriever,
     apply_filters,
 )
-from ingest import format_text
+from ingest import format_text, load_embedded
 from schema import QueryFilter, RecipeChunk
-from eval import simulation, time_precision, read_golden_dataset
-from utils import compare_versions, compare_questions
+from eval import simulation, read_golden_dataset
+from metrics import time_precision
+from scorecard import compare_versions, compare_questions
 
 
 def main_test_static():
@@ -87,13 +87,13 @@ def print_answers(ids, data, k=5):
 
 
 if __name__ == "__main__":
-    RUN_SIMULATION = False
+    RUN_SIMULATION = True
     RUN_ANSWERS = True
     K = 5
     BETAS = [0.7]
     VERSIONS = {f"v5_g2_beta{beta}": beta for beta in BETAS}
 
-    data = load_embedded("data/embedded_recipes.json")
+    data = load_embedded()
 
     if RUN_SIMULATION:
         for version, beta in VERSIONS.items():
