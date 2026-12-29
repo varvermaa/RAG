@@ -19,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # local path -> S3 key
 KEYS = {
     "data/indian_recipes.csv": "raw/indian_recipes.csv",
-    "data/embedded_recipes.json": "embeddings/embedded_recipes.json",  # old format, kept for comparison
     "data/embeddings.npy": "embeddings/embeddings.npy",
     "data/recipes.json": "embeddings/recipes.json",
     "data/golden_set.json": "eval/golden_set.json",
