@@ -23,3 +23,10 @@ log.jsonl
 log_old.jsonl
 data/embeddings.npy
 data/recipes.json
+data/vocab.npy
+data/vocab.json
+data/golden_filters.json
+data/ingredient_names.json
+data/ingredient_names.npy
+data/golden_cuisines.json
+data/golden_cuisine_questions.json

@@ -34,14 +34,36 @@ Each search adds `weight / (c + rank)` points to a recipe, with `c = 10`. The we
 
 ## Results
 
-Top 5 results. "Right dish" covers the 24 questions with a known recipe, and "right cuisine" the 11 with a known cuisine. Precision divides by 5 even when fewer results come back, so a version can't score higher by returning less.
+All scores use the top 5 results. Precision divides by 5 even when fewer results come back, so a version can't score higher by returning less.
 
-| | Recall | Precision | MAP | MRR | Cuisine precision | Cuisine MRR |
-|---|---|---|---|---|---|---|
-| **v2 Vanilla RAG** | **0.938** | 0.292 | 0.872 | 0.899 | 0.545 | 0.894 |
-| v3 strict filter | 0.688 | 0.233 | 0.649 | 0.677 | 0.509 | 0.727 |
-| **v4 Hybrid RAG** | 0.929 | 0.292 | **0.908** | **0.938** | **0.564** | **0.955** |
-| Change, v2 to v4 | -0.008 | 0 | +0.037 | +0.038 | +0.018 | +0.061 |
+**Overall** (31 questions with a known answer: scored on the recipe when the question has one, otherwise on the cuisine)
+
+| | Questions | Hit rate | MRR |
+|---|---|---|---|
+| **v2 Vanilla RAG** | 31 | **0.968** | 0.906 |
+| v3 strict filter | 31 | 0.774 | 0.750 |
+| **v4 Hybrid RAG** | 31 | **0.968** | **0.952** |
+| Change, v2 to v4 | | 0 | +0.046 |
+
+**Recipe level** (24 questions with a known recipe)
+
+| | Hit rate | Recall | Precision | MAP | MRR |
+|---|---|---|---|---|---|
+| **v2 Vanilla RAG** | **0.958** | **0.938** | **0.292** | 0.872 | 0.899 |
+| v3 strict filter | 0.708 | 0.688 | 0.233 | 0.649 | 0.677 |
+| **v4 Hybrid RAG** | **0.958** | 0.929 | **0.292** | **0.908** | **0.938** |
+| Change, v2 to v4 | 0 | -0.008 | 0 | +0.037 | +0.038 |
+
+**Cuisine level** (11 questions with a known cuisine)
+
+| | Hit rate | Precision | MAP | MRR |
+|---|---|---|---|---|
+| **v2 Vanilla RAG** | **1.000** | 0.545 | 0.695 | 0.894 |
+| v3 strict filter | 0.727 | 0.509 | 0.727 | 0.727 |
+| **v4 Hybrid RAG** | **1.000** | **0.564** | **0.765** | **0.955** |
+| Change, v2 to v4 | 0 | +0.018 | +0.070 | +0.061 |
+
+Hit rate: did any right answer appear in the top 5? Recall: were all the right recipes found? Precision: how many of the 5 results are right? MAP: are the right results near the top? MRR: how high is the first right result?
 
 ### The trade-off: v2 vs v4
 

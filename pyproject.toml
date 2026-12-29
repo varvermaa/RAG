@@ -20,3 +20,9 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
 ]
+explore = [
+    "gradio>=6.34.0",
+    "plotly>=7.3.0",
+    "scikit-learn>=1.10.0",
+    "sentence-transformers>=6.3.0",
+]

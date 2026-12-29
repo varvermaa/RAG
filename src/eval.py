@@ -7,7 +7,7 @@ from tqdm import tqdm
 from schema import EvalLog
 from storage import fetch, push
 
-from generate import extract_filters
+from generate import extract_alias_filters, extract_filters
 from metrics import (
     recall_at_k,
     precision_at_k,
@@ -16,7 +16,12 @@ from metrics import (
     reciprocal_rank_at_k,
     hit_at_k,
 )
-from retrieve import select_embedding_retriever, select_filtered_retriever, select_hybrid_retriever
+from retrieve import (
+    select_embedding_retriever,
+    select_filtered_retriever,
+    select_hybrid_retriever,
+    select_vocab_retriever,
+)
 
 
 current_time = datetime.now()
@@ -39,6 +44,8 @@ def simulation(data, k, version, path, retriever=select_embedding_retriever, **p
         filters = None
         if retriever in (select_filtered_retriever, select_hybrid_retriever):
             filters = extract_filters(i["question"]).model_dump()
+        elif retriever is select_vocab_retriever:
+            filters = extract_alias_filters(i["question"]).model_dump()
         names = [r["TranslatedRecipeName"] for r in results]
         cuisines = [r["Cuisine"] for r in results]
         scores = [r["score"] for r in results]

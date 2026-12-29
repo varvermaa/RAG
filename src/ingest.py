@@ -7,6 +7,7 @@ from schema import RecipeChunk
 from pydantic import ValidationError
 
 import json
+import re
 
 from storage import fetch, push
 
@@ -16,6 +17,10 @@ client = OpenAI()
 
 VECTORS = "data/embeddings.npy"  # float16 matrix, one row per recipe
 RECIPES = "data/recipes.json"  # recipe fields, same order as VECTORS
+VOCAB_VECTORS = "data/vocab.npy"  # one row per ingredient name or cuisine label
+INGREDIENTS = "data/ingredient_names.json"
+INGREDIENT_VECTORS = "data/ingredient_names.npy"
+VOCAB = "data/vocab.json"  # [{"name", "kind"}], same order as VOCAB_VECTORS
 
 
 def extract_data(url):
@@ -39,7 +44,7 @@ def format_text(chunk: RecipeChunk) -> str:
     return (
         f"Recipe: {chunk.TranslatedRecipeName}\n"
         f"Cuisine: {chunk.Cuisine}\n"
-        f"Ingredients: {chunk.Cleaned_Ingredients}\n"
+        f"Ingredients: {chunk.TranslatedIngredients}\n"
         f"Instructions: {chunk.TranslatedInstructions}"
     )
 
@@ -70,6 +75,56 @@ def load_embedded(vectors=VECTORS, recipes=RECIPES):
     for d, v in zip(data, vecs):
         d["embedding"] = v
     return data
+
+
+def ingredient_names(text):
+    # "makki ka atta (yellow corn meal flour)" -> {"makki ka atta", "yellow corn meal flour"}
+    names = set()
+    for item in text.lower().split(","):
+        for part in re.split(r"[()]", item):
+            part = part.strip()
+            if len(part) > 2:
+                names.add(part)
+    return names
+
+
+def cuisine_text(label):
+    return label.replace("\ufeff", "").removesuffix(" Recipes").strip()
+
+
+def build_vocab(data):
+    ingredients = sorted(set().union(*(ingredient_names(r["TranslatedIngredients"]) for r in data)))
+    cuisines = sorted({r["Cuisine"] for r in data if r["Cuisine"]})
+    vocab = [{"name": n, "kind": "ingredient"} for n in ingredients] + [{"name": c, "kind": "cuisine"} for c in cuisines]
+    texts = ingredients + [cuisine_text(c) for c in cuisines]
+    vectors = []
+    for start in range(0, len(texts), 1000):
+        vectors += embedder(texts[start : start + 1000], "text-embedding-3-small")
+    np.save(VOCAB_VECTORS, np.array(vectors, dtype=np.float16))
+    with open(VOCAB, "w") as f:
+        json.dump(vocab, f)
+    push(VOCAB_VECTORS)
+    push(VOCAB)
+
+
+def load_vocab():
+    vectors = np.load(fetch(VOCAB_VECTORS)).astype(np.float64)
+    with open(fetch(VOCAB), "r") as f:
+        vocab = json.load(f)
+    assert len(vocab) == len(vectors), f"{len(vocab)} names but {len(vectors)} vectors"
+    return vocab, vectors
+
+
+def load_ingredient_names():
+    # clean ingredient names (made by build_ingredient_names.py), their vectors, and the recipes that use each name
+    with open(fetch(INGREDIENTS), "r", encoding="utf-8") as f:
+        rows = json.load(f)
+    with open(fetch(RECIPES), "r") as f:
+        urls = [r["URL"] for r in json.load(f)]
+    names = [row["name"] for row in rows]
+    vectors = np.load(fetch(INGREDIENT_VECTORS)).astype(np.float64)
+    assert len(names) == len(vectors), f"{len(names)} names but {len(vectors)} vectors"
+    return names, vectors, [{urls[i] for i in row["recipes"]} for row in rows]
 
 
 def build_embeddings():

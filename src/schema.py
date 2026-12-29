@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Literal
 
 
@@ -11,7 +11,6 @@ class RecipeChunk(BaseModel):
     Cuisine: str
     TranslatedInstructions: str
     URL: str
-    Cleaned_Ingredients: str = Field(alias="Cleaned-Ingredients")
     Ingredient_count: int = Field(alias="Ingredient-count")
     embedding: list[float] = Field(default_factory=list)
 
@@ -62,3 +61,26 @@ class QueryFilter(BaseModel):
     key_ingredients: list[str] = Field(default_factory=list)
     excluded_ingredients: list[str] = Field(default_factory=list)
     cuisine_type: str | None = None
+
+
+class AliasFilter(BaseModel):
+    # v10: every ingredient and cuisine is a group, the user's word first, then its aliases
+    query: str
+    preparation_time_minutes: int | None = None
+    preparation_time_criteria: Literal["less than", "more than", "exactly"] | None = None
+    key_ingredients: list[list[str]] = Field(default_factory=list)
+    excluded_ingredients: list[list[str]] = Field(default_factory=list)
+    cuisine_type: list[str] = Field(default_factory=list)
+    excluded_cuisines: list[str] = Field(default_factory=list)
+
+    @field_validator("key_ingredients", "excluded_ingredients")
+    @classmethod
+    def drop_empty_words(cls, groups):
+        # the LLM sometimes adds "" to a group, and "" would match every recipe
+        groups = [[word for word in group if word.strip()] for group in groups]
+        return [group for group in groups if group]
+
+    @field_validator("cuisine_type", "excluded_cuisines")
+    @classmethod
+    def drop_empty_cuisines(cls, words):
+        return [word for word in words if word.strip()]

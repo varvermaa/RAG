@@ -5,6 +5,7 @@ from retrieve import (
     select_embedding_retriever,
     select_filtered_retriever,
     select_hybrid_retriever,
+    select_vocab_retriever,
     apply_filters,
 )
 from ingest import format_text, load_embedded
@@ -61,15 +62,15 @@ RULES = {
 
 
 def follows_rule(recipe, rules):
-    ingredients = recipe["Cleaned_Ingredients"].lower().replace("coconut milk", "coconut")
-    recipe = {**recipe, "Cleaned_Ingredients": ingredients}
+    ingredients = recipe["TranslatedIngredients"].lower().replace("coconut milk", "coconut")
+    recipe = {**recipe, "TranslatedIngredients": ingredients}
     return bool(apply_filters([recipe], QueryFilter(query="", **rules)))
 
 
 def print_answers(ids, data, k=5):
     questions = {q["id"]: q["question"] for q in read_golden_dataset("data/golden_set_v2.json")}
     for i in ids:
-        results = select_hybrid_retriever(questions[i], data, k)
+        results = select_vocab_retriever(questions[i], data, k)
         rules = RULES.get(i)
         print(f"\n=== {i} {questions[i]} ===")
         for rank, r in enumerate(results, start=1):
@@ -90,16 +91,16 @@ if __name__ == "__main__":
     RUN_SIMULATION = True
     RUN_ANSWERS = True
     K = 5
-    BETAS = [0.7]
-    VERSIONS = {f"v5_g2_beta{beta}": beta for beta in BETAS}
+    # v11: all other settings are in retrieval_config.json
+    VERSIONS = {"v11_g2_synonyms_beta0.7": {"beta": 0.7}}
 
     data = load_embedded()
 
     if RUN_SIMULATION:
-        for version, beta in VERSIONS.items():
-            simulation(data, K, version, "data/golden_set_v2.json", select_hybrid_retriever, beta=beta)
+        for version, params in VERSIONS.items():
+            simulation(data, K, version, "data/golden_set_v2.json", select_vocab_retriever, **params)
 
-    compare_versions(["v2_g2", "v3_g2", "v4_g2_beta0.7"], k=K)
+    compare_versions(["v4_g2_beta0.7", "v10_g2_vocab_beta0.7", *VERSIONS], k=K)
     # compare_questions("v4_g2_beta0.7", "v5_g2_beta0.7", FILTER_QUESTIONS, k=K)
 
     if RUN_ANSWERS:

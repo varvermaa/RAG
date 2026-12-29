@@ -234,6 +234,11 @@ VERSION_NOTES = {
     "v2_g2": "embedding only",
     "v3_g2": "embedding + strict metadata filter",
     "v4_g2": "hybrid: embedding + BM25 + RRF, soft filter",
+    "v7_g2_hard": "hybrid: hard filters first, then embedding + BM25 + RRF",
+    "v8_g2_hard_original": "v7, but searches the original question",
+    "v9_g2_hard_plain": "v7, plain English key ingredients only",
+    "v10_g2_vocab": "hard filters on the data's own names, matched by embedding + aliases",
+    "v11_g2_synonyms": "hard filters: ingredient synonyms + 20 closest names, 6 closest cuisines, exclusions, original ingredients column",
 }
 
 
