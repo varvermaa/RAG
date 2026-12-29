@@ -1,15 +1,43 @@
 import json
+from collections import Counter
+
 import numpy as np
 import pandas as pd
 
 from storage import fetch
 
 from eval import read_golden_dataset
-from metrics import average_precision_at_k
+from metrics import precision_at_k, cuisine_average_precision_at_k
+
+
+def as_list(v):
+    return v if isinstance(v, list) else []
+
+
+def load_log(path="log.jsonl", dtype=True):
+    df = pd.read_json(fetch(path), lines=True, dtype=dtype)
+
+    # rescore every run with the current metric definitions, so old and new runs compare
+    with open(fetch("data/recipes.json"), "r") as f:
+        cuisine_counts = Counter(r["Cuisine"] for r in json.load(f))
+    rows = list(zip(df["output_answer"], df["correct_answer"], df["retrieved_cuisines"], df["expected_cuisine"], df["k"]))
+    df["precision"] = pd.Series([precision_at_k(as_list(o), as_list(c), k) for o, c, _, _, k in rows], index=df.index, dtype=float)
+    df["cuisine_precision"] = pd.Series(
+        [precision_at_k(as_list(rc), as_list(ec), k) for _, _, rc, ec, k in rows], index=df.index, dtype=float
+    )
+    df["cuisine_average_precision"] = pd.Series(
+        [
+            cuisine_average_precision_at_k(as_list(rc), as_list(ec), k, sum(cuisine_counts[c] for c in as_list(ec)))
+            for _, _, rc, ec, k in rows
+        ],
+        index=df.index,
+        dtype=float,
+    )
+    return df
 
 
 def scorecard(path="log.jsonl", run_id=None, by=("version", "k")):
-    df = pd.read_json(fetch(path), lines=True)
+    df = load_log(path)
     if run_id is not None:
         df = df[df["run_id"] == run_id]
 
@@ -20,9 +48,6 @@ def scorecard(path="log.jsonl", run_id=None, by=("version", "k")):
         return len(exp & set(row["retrieved_cuisines"])) / len(exp)
 
     df["cuisine_recall"] = df.apply(cuisine_recall, axis=1)
-    df["cuisine_average_precision"] = df.apply(
-        lambda r: average_precision_at_k(r["retrieved_cuisines"], r["expected_cuisine"]), axis=1
-    ).astype(float)
 
     grp = df.groupby(list(by))
     card = pd.concat(
@@ -120,7 +145,7 @@ SCORE_FIELDS = ["retrieved_scores", "top_score"]
 def inspect(
     version, qtype=None, k=10, section="both", ids=None, path="log.jsonl", golden="data/golden_set_v2.json"
 ):
-    df = pd.read_json(fetch(path), lines=True, dtype=False)
+    df = load_log(path, dtype=False)
     df = df[df["version"] == version]
     if k is not None:
         df = df[df["k"] == k]
@@ -163,7 +188,7 @@ METRICS = {
 
 
 def load_versions(old, new, k, path="log.jsonl"):
-    df = pd.read_json(fetch(path), lines=True)
+    df = load_log(path)
     df = df[(df["k"] == k) & df["version"].isin([old, new])]
     return df.drop_duplicates(["version", "id"], keep="last")
 
@@ -232,7 +257,7 @@ def version_table(df, versions):
 
 
 def compare_versions(versions, k=5, path="log.jsonl"):
-    df = pd.read_json(fetch(path), lines=True)
+    df = load_log(path)
     df = df[(df["k"] == k) & df["version"].isin(versions)]
     df = df.drop_duplicates(["version", "id"], keep="last")
 

@@ -8,7 +8,14 @@ from schema import EvalLog
 from storage import fetch, push
 
 from generate import extract_filters
-from metrics import recall_at_k, precision_at_k, average_precision_at_k, reciprocal_rank_at_k, hit_at_k
+from metrics import (
+    recall_at_k,
+    precision_at_k,
+    average_precision_at_k,
+    cuisine_average_precision_at_k,
+    reciprocal_rank_at_k,
+    hit_at_k,
+)
 from retrieve import select_embedding_retriever, select_filtered_retriever, select_hybrid_retriever
 
 
@@ -40,16 +47,17 @@ def simulation(data, k, version, path, retriever=select_embedding_retriever, **p
         recall = precision = average_precision = reciprocal_rank = hit = None
         if i["expected_recipes"]:
             recall = recall_at_k(names, i["expected_recipes"])
-            precision = precision_at_k(names, i["expected_recipes"])
+            precision = precision_at_k(names, i["expected_recipes"], k)
             average_precision = average_precision_at_k(names, i["expected_recipes"])
             reciprocal_rank = reciprocal_rank_at_k(names, i["expected_recipes"])
             hit = hit_at_k(names, i["expected_recipes"])
 
         cuisine_precision = cuisine_hit = cuisine_average_precision = cuisine_reciprocal_rank = None
         if i["expected_cuisine"]:
-            cuisine_precision = precision_at_k(cuisines, i["expected_cuisine"])
+            cuisine_precision = precision_at_k(cuisines, i["expected_cuisine"], k)
             cuisine_hit = hit_at_k(cuisines, i["expected_cuisine"])
-            cuisine_average_precision = average_precision_at_k(cuisines, i["expected_cuisine"])
+            n_relevant = sum(r["Cuisine"] in i["expected_cuisine"] for r in data)
+            cuisine_average_precision = cuisine_average_precision_at_k(cuisines, i["expected_cuisine"], k, n_relevant)
             cuisine_reciprocal_rank = reciprocal_rank_at_k(cuisines, i["expected_cuisine"])
 
         logs.append(
