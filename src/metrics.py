@@ -59,7 +59,3 @@ def hit_at_k(retrieved, expected):
     return 1 if set(expected) & set(retrieved) else 0
 
 
-def time_precision(results, max_minutes):
-    if not results:
-        return None
-    return sum(r["TotalTimeInMins"] <= max_minutes for r in results) / len(results)

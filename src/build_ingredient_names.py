@@ -2,13 +2,14 @@
 # run once: uv run --no-project --python 3.13 --with ingredient-parser-nlp python src/build_ingredient_names.py
 import json
 from collections import defaultdict
-from pathlib import Path
 
 from ingredient_parser import parse_ingredient
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+from config import ROOT, SETTINGS
 
-with open(DATA / "recipes.json", encoding="utf-8") as f:
+FILES = SETTINGS["files"]
+
+with open(ROOT / FILES["recipes"]["local"], encoding="utf-8") as f:
     recipes = json.load(f)
 
 lines = defaultdict(set)  # ingredient line -> the recipes that use it
@@ -23,7 +24,7 @@ for line, used_in in lines.items():
         names[name.text.lower().strip()] |= used_in
 
 rows = [{"name": name, "recipes": sorted(used_in)} for name, used_in in sorted(names.items()) if name]
-with open(DATA / "ingredient_names.json", "w", encoding="utf-8") as f:
+with open(ROOT / FILES["ingredient_names"]["local"], "w", encoding="utf-8") as f:
     f.write("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n]\n")
 print(f"{len(lines)} lines -> {len(rows)} names, from {len(recipes)} recipes")
 print(f"recipes with no name: {len(recipes) - len(set().union(*names.values()))}")

@@ -1,69 +1,94 @@
-import json
-from pathlib import Path
+import asyncio
+import re
 
 import numpy as np
-import re
 from rank_bm25 import BM25Okapi
-from generate import extract_alias_filters, extract_filters
 
-from ingest import extract_data, create_chunks, format_text, embedder, load_ingredient_names, load_vocab
-
-from storage import fetch
-
-# beta, RRF constant and K of every retrieval step, change them there
-with open(Path(__file__).with_name("retrieval_config.json"), encoding="utf-8") as f:
-    CONFIG = json.load(f)
+from config import CONFIG
+from generate import extract_filters
+from ingest import embedder, load_names
 
 
-def select_static_retriever():
-    df = extract_data(fetch("data/indian_recipes.csv"))
-    chunks, failed = create_chunks(df)
-    clean_text = "\n".join([format_text(i) for i in chunks[:3]])
+# ---------- hybrid search: the same function finds cuisines, ingredients and recipes ----------
 
-    return clean_text
+INDEXES = {}
 
 
-def select_bm_retriever(input):
-    df = extract_data(fetch("data/indian_recipes.csv"))
-    chunks, failed = create_chunks(df)
-    tokenized_corpus = []
-    for c in chunks:
-        value = f"{c.TranslatedRecipeName}, {c.TranslatedIngredients}, {c.Cuisine}, {c.TranslatedInstructions}"
-        lower_value = value.lower()
-        lower_value_reg = re.findall(r"[a-z]+", lower_value)
-        tokenized_corpus.append(lower_value_reg)
+def tokenize(text):
+    return re.findall(r"[a-z]+", text.lower())
 
-    context = BM25Okapi(tokenized_corpus)
 
-    scores = context.get_scores(re.findall(r"[a-z]+", input.lower()))
+def make_index(ids, vectors, texts):
+    vectors = np.array(vectors)
+    return {
+        "ids": ids,
+        "vectors": vectors / np.linalg.norm(vectors, axis=1, keepdims=True),
+        "bm25": BM25Okapi([tokenize(text) for text in texts]),
+    }
 
-    top = np.argsort(scores)[::-1][:10]
 
-    if scores.max() == 0:
-        return ""
-    else:
-        top_val = "\n".join(
+def names_index(kind):
+    # kind is "ingredient" or "cuisine", built once
+    if kind not in INDEXES:
+        names, vectors, urls = load_names(kind)
+        INDEXES[kind] = {**make_index(names, vectors, names), "urls": dict(zip(names, urls))}  # name -> its recipes
+    return INDEXES[kind]
+
+
+def recipe_index(data):
+    # built once for each dataset
+    if id(data) not in INDEXES:
+        INDEXES[id(data)] = make_index(
+            [r["URL"] for r in data],
+            [r["embedding"] for r in data],
             [
-                f"'score =' {i}, {chunks[i].TranslatedRecipeName}, {chunks[i].TranslatedIngredients}, {chunks[i].Cuisine}, {chunks[i].TranslatedInstructions}"
-                for i in top
-            ]
+                f"{r['TranslatedRecipeName']} {r['TranslatedIngredients']} {r['Cuisine']} {r['TranslatedInstructions']}"
+                for r in data
+            ],
         )
-        return top_val
+    return INDEXES[id(data)]
 
 
-def select_embedding_retriever(input, data, k):
-    q = np.array(embedder(input, "text-embedding-3-small")[0])
+def rank_both(texts, index, allowed=None, pool=None):
+    # two ranked lists of ids: by embedding and by BM25. each text is searched on its own, an id keeps its best score
+    texts_vectors = np.array(embedder(texts))
+    texts_vectors = texts_vectors / np.linalg.norm(texts_vectors, axis=1, keepdims=True)
+    meaning = (index["vectors"] @ texts_vectors.T).max(axis=1)
+    keywords = np.max([index["bm25"].get_scores(tokenize(text)) for text in texts], axis=0)
 
-    c = np.array([d["embedding"] for d in data])
+    def best(scores, lowest):
+        order = np.argsort(-scores, kind="stable")
+        ids = [index["ids"][i] for i in order if scores[i] > lowest]
+        return [i for i in ids if allowed is None or i in allowed][:pool]
 
-    scores = (c @ q) / (np.linalg.norm(c, axis=1) * np.linalg.norm(q))
+    return best(meaning, -np.inf), best(keywords, 0)
 
-    scores_sort = np.argsort(scores)[::-1][:k]
 
-    buffer = []
-    for i in scores_sort:
-        buffer.append({**data[i], "score": float(scores[i])})
-    return buffer
+def reciprocal_rank_fusion(semantic, keyword, beta, c):
+    # two ranked lists of ids -> {id: score}, best first. beta = weight of the embedding, 1 - beta = weight of BM25
+    scores = {}
+    for ranked, weight in [(semantic, beta), (keyword, 1 - beta)]:
+        if weight == 0:  # left out, or its ids would still fill the empty places
+            continue
+        for rank, item in enumerate(ranked, start=1):
+            scores[item] = scores.get(item, 0) + weight / ((c or 0) + rank)
+    return dict(sorted(scores.items(), key=lambda pair: pair[1], reverse=True))
+
+
+def hybrid_search(texts, index, step, allowed=None):
+    # the k best ids with their scores, step is one block of retrieval_config.json
+    semantic, keyword = rank_both(texts, index, allowed, step.get("pool"))
+    scores = reciprocal_rank_fusion(semantic, keyword, step["beta"], step["rrf_c"])
+    return dict(list(scores.items())[: step["k"]])
+
+
+# ---------- hard filters ----------
+
+
+def recipes_near(words, kind, step):
+    # URLs of the recipes that use one of the k closest names
+    index = names_index(kind)
+    return set().union(*(index["urls"][name] for name in hybrid_search(words, index, step)))
 
 
 def has_ingredient(recipe, item):
@@ -71,146 +96,12 @@ def has_ingredient(recipe, item):
     return re.search(pattern, recipe["TranslatedIngredients"].lower()) is not None
 
 
-def apply_filters(data, filters):
-    minutes = filters.preparation_time_minutes
-    if minutes is not None:
-        if filters.preparation_time_criteria == "more than":
-            data = [r for r in data if r["TotalTimeInMins"] >= minutes]
-        elif filters.preparation_time_criteria == "exactly":
-            data = [r for r in data if r["TotalTimeInMins"] == minutes]
-        else:
-            data = [r for r in data if r["TotalTimeInMins"] <= minutes]
-
-    for item in filters.key_ingredients:
-        data = [r for r in data if has_ingredient(r, item)]
-
-    for item in filters.excluded_ingredients:
-        data = [r for r in data if item.lower() not in r["TranslatedIngredients"].lower()]
-
-    if filters.cuisine_type is not None:
-        data = [r for r in data if filters.cuisine_type.lower() in r["Cuisine"].lower()]
-
-    return data
+async def search_together(searches):
+    # each search makes one embedding call: send them all at the same time, results come back in the same order
+    return await asyncio.gather(*(asyncio.to_thread(recipes_near, *search) for search in searches))
 
 
-def has_metadata(filters):
-    return bool(
-        filters.preparation_time_minutes is not None
-        or filters.key_ingredients
-        or filters.excluded_ingredients
-        or filters.cuisine_type
-        or getattr(filters, "excluded_cuisines", None)  # the older QueryFilter does not have it
-    )
-
-
-def select_filtered_retriever(question, data, k):
-    filters = extract_filters(question)
-
-    if has_metadata(filters):
-        allowed = apply_filters(data, filters)
-        results = select_embedding_retriever(filters.query, allowed, k) if allowed else []
-        filter_used = True
-    else:
-        results = select_embedding_retriever(question, data, k)
-        filter_used = False
-
-    return [{**r, "filter_used": filter_used} for r in results]
-
-
-BM25_INDEX = {}
-
-
-def tokenize(text):
-    return re.findall(r"[a-z]+", text.lower())
-
-
-def bm25_index(data):
-    if id(data) not in BM25_INDEX:
-        BM25_INDEX[id(data)] = BM25Okapi(
-            [
-                tokenize(
-                    f"{r['TranslatedRecipeName']} {r['TranslatedIngredients']} {r['Cuisine']} {r['TranslatedInstructions']}"
-                )
-                for r in data
-            ]
-        )
-    return BM25_INDEX[id(data)]
-
-
-def select_keyword_retriever(question, data, allowed, k):
-    scores = bm25_index(data).get_scores(tokenize(question))
-    allowed_urls = {r["URL"] for r in allowed}
-    ranked = [i for i in np.argsort(scores)[::-1] if scores[i] > 0 and data[i]["URL"] in allowed_urls]
-    return [{**data[i], "score": float(scores[i])} for i in ranked[:k]]
-
-
-def reciprocal_rank_fusion(lists, weights, c=10):
-    scores, recipes = {}, {}
-    for ranked, weight in zip(lists, weights):
-        for rank, r in enumerate(ranked, start=1):
-            scores[r["URL"]] = scores.get(r["URL"], 0) + weight / (c + rank)
-            recipes[r["URL"]] = r
-    order = sorted(scores, key=scores.get, reverse=True)
-    return [{**recipes[url], "score": scores[url]} for url in order]
-
-
-def select_hybrid_retriever(question, data, k, beta=0.7, c=10, pool=50, search_original=False):
-    # single hop: every filter the user states is hard, null fields are skipped inside apply_filters
-    filters = extract_filters(question)
-
-    allowed = apply_filters(data, filters)
-    if not allowed:
-        return []
-
-    # v8: search_original=True searches the user's question, not the LLM's rewritten query
-    search_text = filters.query if has_metadata(filters) and not search_original else question
-    semantic = select_embedding_retriever(search_text, allowed, pool)
-    keyword = select_keyword_retriever(search_text, data, allowed, pool)
-
-    results = reciprocal_rank_fusion([semantic, keyword], [beta, 1 - beta], c)[:k]
-    return [{**r, "filter_used": has_metadata(filters)} for r in results]
-
-
-VOCAB = {}
-
-
-def match_vocab(group, kind, k_words, per_word=True):
-    # top k_words names in the data, of this kind, for EACH word in the group, or for the whole group together
-    if not VOCAB:
-        VOCAB["names"], vectors = load_vocab()
-        VOCAB["vectors"] = vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
-    rows = [i for i, v in enumerate(VOCAB["names"]) if v["kind"] == kind]
-    words = np.array(embedder(group, "text-embedding-3-small"))
-    words = words / np.linalg.norm(words, axis=1, keepdims=True)
-    scores = VOCAB["vectors"][rows] @ words.T  # one column per word
-    if not per_word:
-        scores = scores.max(axis=1, keepdims=True)  # a name keeps its best score
-    names = set()
-    for column in scores.T:
-        names |= {VOCAB["names"][rows[i]]["name"] for i in np.argsort(column)[::-1][:k_words]}
-    return names
-
-
-INGREDIENTS = {}
-
-
-def recipes_near(group, k, beta, c):
-    # hybrid search over the ingredient names, returns the URLs of the recipes that use one of the k closest names
-    if not INGREDIENTS:
-        names, vectors, urls = load_ingredient_names()
-        INGREDIENTS.update(names=names, vectors=vectors, urls=dict(zip(names, urls)))
-        INGREDIENTS["bm25"] = BM25Okapi([tokenize(name) for name in names])
-    names = INGREDIENTS["names"]
-    # a name keeps its best score over all words in the group
-    scores = (INGREDIENTS["vectors"] @ np.array(embedder(group, "text-embedding-3-small")).T).max(axis=1)
-    semantic = [{"URL": names[i]} for i in np.argsort(-scores)]
-    scores = np.max([INGREDIENTS["bm25"].get_scores(tokenize(word)) for word in group], axis=0)
-    keyword = [{"URL": names[i]} for i in np.argsort(-scores, kind="stable") if scores[i] > 0]
-    closest = reciprocal_rank_fusion([semantic, keyword], [beta, 1 - beta], c)[:k]
-    return set().union(*(INGREDIENTS["urls"][r["URL"]] for r in closest))
-
-
-def apply_alias_filters(data, filters, config=CONFIG):
+def apply_filters(data, filters, config=CONFIG):
     minutes = filters.preparation_time_minutes
     if minutes is not None:
         data = [r for r in data if r["TotalTimeInMins"] > 0]  # 0 means the time is unknown
@@ -221,42 +112,40 @@ def apply_alias_filters(data, filters, config=CONFIG):
         else:
             data = [r for r in data if r["TotalTimeInMins"] <= minutes]
 
-    # a group is the main ingredient name + its synonyms: any of them in the ingredient list counts,
-    # and so does any of the closest ingredient names in our data
-    step = config["ingredients_included"]
-    for group in filters.key_ingredients:
-        near = recipes_near(group, step["k"], step["beta"], step["rrf_c"])
-        data = [r for r in data if r["URL"] in near or any(has_ingredient(r, name) for name in group)]
+    # (words, kind, step, keep the recipes found or remove them)
+    steps = [(group, "ingredient", "ingredients_included", True) for group in filters.key_ingredients]
+    steps += [(group, "ingredient", "ingredients_excluded", False) for group in filters.excluded_ingredients]
+    if filters.cuisine_type:  # k labels for the whole question
+        steps += [(filters.cuisine_type, "cuisine", "cuisine_included", True)]
+    # k labels for each word, a wrong label would remove good recipes
+    steps += [([cuisine], "cuisine", "cuisine_excluded", False) for cuisine in filters.excluded_cuisines]
 
-    step = config["ingredients_excluded"]
-    for group in filters.excluded_ingredients:
-        near = recipes_near(group, step["k"], step["beta"], step["rrf_c"])
-        data = [r for r in data if r["URL"] not in near and not any(has_ingredient(r, name) for name in group)]
+    for kind in {kind for _, kind, _, _ in steps}:
+        names_index(kind)  # build it before the threads start, or each thread would build its own
+    found = asyncio.run(search_together([(words, kind, config[step]) for words, kind, step, _ in steps]))
 
-    if filters.cuisine_type:
-        labels = match_vocab(filters.cuisine_type, "cuisine", config["cuisine_included"]["k"], per_word=False)
-        data = [r for r in data if r["Cuisine"] in labels]
-
-    if filters.excluded_cuisines:
-        labels = match_vocab(filters.excluded_cuisines, "cuisine", config["cuisine_excluded"]["k"])
-        data = [r for r in data if r["Cuisine"] not in labels]
+    for (words, kind, _, keep), near in zip(steps, found):
+        if kind == "ingredient":  # the exact words count too, not only the closest names
+            near = near | {r["URL"] for r in data if any(has_ingredient(r, name) for name in words)}
+        data = [r for r in data if (r["URL"] in near) == keep]
 
     return data
 
 
-def select_vocab_retriever(question, data, k=None, beta=None, c=None, pool=None, config=CONFIG):
-    # v11: time, ingredients and cuisine are hard filters, then hybrid search. settings come from retrieval_config.json
-    step = config["recipe_search"]
-    k = step["k"] if k is None else k
-    beta = step["beta"] if beta is None else beta
-    c = step["rrf_c"] if c is None else c
-    pool = step["pool"] if pool is None else pool
-    filters = extract_alias_filters(question)
-    allowed = apply_alias_filters(data, filters, config)
+def has_metadata(filters):
+    return any(value for field, value in filters.model_dump().items() if field not in ("query", "preparation_time_criteria"))
+
+
+# ---------- the pipeline ----------
+
+
+def select_hybrid_retriever(question, data, k=None, config=CONFIG):
+    # question -> metadata LLM -> hard filters -> hybrid search -> top k. settings come from retrieval_config.json
+    filters = extract_filters(question)
+    allowed = {r["URL"]: r for r in apply_filters(data, filters, config)}
     if not allowed:
         return []
-    search_text = filters.query if has_metadata(filters) else question
-    semantic = select_embedding_retriever(search_text, allowed, pool)
-    keyword = select_keyword_retriever(search_text, data, allowed, pool)
-    results = reciprocal_rank_fusion([semantic, keyword], [beta, 1 - beta], c)[:k]
-    return [{**r, "filter_used": has_metadata(filters)} for r in results]
+    filter_used = has_metadata(filters)
+    step = {**config["recipe_search"], "k": k or config["recipe_search"]["k"]}
+    found = hybrid_search([filters.query if filter_used else question], recipe_index(data), step, allowed)
+    return [{**allowed[url], "score": score, "filter_used": filter_used} for url, score in found.items()]

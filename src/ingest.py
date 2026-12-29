@@ -7,20 +7,18 @@ from schema import RecipeChunk
 from pydantic import ValidationError
 
 import json
-import re
 
-from storage import fetch, push
+from config import MODELS
+from storage import fetch, local_path, push
 
 
 load_dotenv()
-client = OpenAI()
+client = OpenAI(timeout=MODELS["timeout_seconds"])  # the default waits 10 minutes
 
-VECTORS = "data/embeddings.npy"  # float16 matrix, one row per recipe
-RECIPES = "data/recipes.json"  # recipe fields, same order as VECTORS
-VOCAB_VECTORS = "data/vocab.npy"  # one row per ingredient name or cuisine label
-INGREDIENTS = "data/ingredient_names.json"
-INGREDIENT_VECTORS = "data/ingredient_names.npy"
-VOCAB = "data/vocab.json"  # [{"name", "kind"}], same order as VOCAB_VECTORS
+# files (paths are in settings.json)
+# recipe_vectors: float16 matrix, one row per recipe. recipes: the recipe fields, in the same order
+# {kind}_names: [{"name", "recipes"}], recipes are row numbers in the recipes file. {kind}_vectors: their vectors
+# kind is "ingredient" (made by build_ingredient_names.py) or "cuisine"
 
 
 def extract_data(url):
@@ -49,8 +47,8 @@ def format_text(chunk: RecipeChunk) -> str:
     )
 
 
-def embedder(input, embedding_model):
-    response = client.embeddings.create(model=embedding_model, input=input)
+def embedder(input):
+    response = client.embeddings.create(model=MODELS["embedding"], input=input)
     return [item.embedding for item in response.data]
 
 
@@ -60,16 +58,16 @@ def save_embedded(records):
     vectors = original.astype(np.float16)
     if not np.array_equal(vectors, original):
         raise ValueError("embeddings are not float16-exact: save them as float32 instead")
-    np.save(VECTORS, vectors)
-    with open(RECIPES, "w") as f:
+    np.save(local_path("recipe_vectors"), vectors)
+    with open(local_path("recipes"), "w") as f:
         json.dump(records, f)
-    push(VECTORS)
-    push(RECIPES)
+    push("recipe_vectors")
+    push("recipes")
 
 
-def load_embedded(vectors=VECTORS, recipes=RECIPES):
-    vecs = np.load(fetch(vectors)).astype(np.float64).tolist()
-    with open(fetch(recipes), "r") as f:
+def load_embedded():
+    vecs = np.load(fetch("recipe_vectors")).astype(np.float64).tolist()
+    with open(fetch("recipes"), "r") as f:
         data = json.load(f)
     assert len(data) == len(vecs), f"{len(data)} recipes but {len(vecs)} vectors"
     for d, v in zip(data, vecs):
@@ -77,69 +75,52 @@ def load_embedded(vectors=VECTORS, recipes=RECIPES):
     return data
 
 
-def ingredient_names(text):
-    # "makki ka atta (yellow corn meal flour)" -> {"makki ka atta", "yellow corn meal flour"}
-    names = set()
-    for item in text.lower().split(","):
-        for part in re.split(r"[()]", item):
-            part = part.strip()
-            if len(part) > 2:
-                names.add(part)
-    return names
-
-
 def cuisine_text(label):
     return label.replace("\ufeff", "").removesuffix(" Recipes").strip()
 
 
-def build_vocab(data):
-    ingredients = sorted(set().union(*(ingredient_names(r["TranslatedIngredients"]) for r in data)))
-    cuisines = sorted({r["Cuisine"] for r in data if r["Cuisine"]})
-    vocab = [{"name": n, "kind": "ingredient"} for n in ingredients] + [{"name": c, "kind": "cuisine"} for c in cuisines]
-    texts = ingredients + [cuisine_text(c) for c in cuisines]
+def build_cuisine_names():
+    with open(fetch("recipes"), "r") as f:
+        labels = [cuisine_text(r["Cuisine"] or "") for r in json.load(f)]
+    rows = [{"name": name, "recipes": [i for i, c in enumerate(labels) if c == name]} for name in sorted(set(labels)) if name]
+    with open(local_path("cuisine_names"), "w", encoding="utf-8") as f:
+        f.write("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n]\n")
+
+
+def embed_names(kind):
+    with open(fetch(f"{kind}_names"), "r", encoding="utf-8") as f:
+        names = [row["name"] for row in json.load(f)]
     vectors = []
-    for start in range(0, len(texts), 1000):
-        vectors += embedder(texts[start : start + 1000], "text-embedding-3-small")
-    np.save(VOCAB_VECTORS, np.array(vectors, dtype=np.float16))
-    with open(VOCAB, "w") as f:
-        json.dump(vocab, f)
-    push(VOCAB_VECTORS)
-    push(VOCAB)
+    size = MODELS["embedding_batch"]
+    for start in range(0, len(names), size):
+        vectors += embedder(names[start : start + size])
+    np.save(local_path(f"{kind}_vectors"), np.array(vectors, dtype=np.float16))
+    push(f"{kind}_names")
+    push(f"{kind}_vectors")
 
 
-def load_vocab():
-    vectors = np.load(fetch(VOCAB_VECTORS)).astype(np.float64)
-    with open(fetch(VOCAB), "r") as f:
-        vocab = json.load(f)
-    assert len(vocab) == len(vectors), f"{len(vocab)} names but {len(vectors)} vectors"
-    return vocab, vectors
-
-
-def load_ingredient_names():
-    # clean ingredient names (made by build_ingredient_names.py), their vectors, and the recipes that use each name
-    with open(fetch(INGREDIENTS), "r", encoding="utf-8") as f:
+def load_names(kind):
+    # names, their vectors, and the URLs of the recipes that use each name
+    with open(fetch(f"{kind}_names"), "r", encoding="utf-8") as f:
         rows = json.load(f)
-    with open(fetch(RECIPES), "r") as f:
+    with open(fetch("recipes"), "r") as f:
         urls = [r["URL"] for r in json.load(f)]
-    names = [row["name"] for row in rows]
-    vectors = np.load(fetch(INGREDIENT_VECTORS)).astype(np.float64)
-    assert len(names) == len(vectors), f"{len(names)} names but {len(vectors)} vectors"
-    return names, vectors, [{urls[i] for i in row["recipes"]} for row in rows]
+    vectors = np.load(fetch(f"{kind}_vectors")).astype(np.float64)
+    assert len(rows) == len(vectors), f"{len(rows)} names but {len(vectors)} vectors"
+    return [row["name"] for row in rows], vectors, [{urls[i] for i in row["recipes"]} for row in rows]
 
 
 def build_embeddings():
-    embedding_model = "text-embedding-3-small"
-
-    df = extract_data(fetch("data/indian_recipes.csv"))
+    df = extract_data(fetch("raw_recipes"))
     chunks, failed = create_chunks(df)
 
-    batch_size = 100
+    batch_size = MODELS["recipe_embedding_batch"]
 
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i : i + batch_size]
 
         clean_text = [format_text(i) for i in batch]
-        vectors = embedder(clean_text, embedding_model)
+        vectors = embedder(clean_text)
 
         for c, v in zip(batch, vectors):
             c.embedding = v

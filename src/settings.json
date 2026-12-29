@@ -1,0 +1,80 @@
+{
+  "models": {
+    "llm": "gpt-6-luna",
+    "reasoning_effort": "low",
+    "embedding": "text-embedding-3-small",
+    "embedding_batch": 1000,
+    "recipe_embedding_batch": 100,
+    "timeout_seconds": 15
+  },
+  "s3": {
+    "bucket": "recipe-rag-data-686333686193",
+    "region": "us-east-2"
+  },
+  "files": {
+    "raw_recipes": {"local": "data/indian_recipes.csv", "s3": "raw/indian_recipes.csv"},
+    "recipe_vectors": {"local": "data/embeddings.npy", "s3": "embeddings/embeddings.npy"},
+    "recipes": {"local": "data/recipes.json", "s3": "embeddings/recipes.json"},
+    "cuisine_names": {"local": "data/cuisine_names.json", "s3": "embeddings/cuisine_names.json"},
+    "cuisine_vectors": {"local": "data/cuisine_names.npy", "s3": "embeddings/cuisine_names.npy"},
+    "ingredient_names": {"local": "data/ingredient_names.json", "s3": "embeddings/ingredient_names.json"},
+    "ingredient_vectors": {"local": "data/ingredient_names.npy", "s3": "embeddings/ingredient_names.npy"},
+    "golden_recipes": {"local": "data/golden_set_v2.json", "s3": "eval/golden_set_v2.json"},
+    "golden_filters": {"local": "data/golden_filters.json", "s3": "eval/golden_filters.json"},
+    "golden_cuisines": {"local": "data/golden_cuisines.json", "s3": "eval/golden_cuisines.json"},
+    "golden_cuisine_questions": {"local": "data/golden_cuisine_questions.json", "s3": "eval/golden_cuisine_questions.json"},
+    "stable_questions": {"local": "tests/stable_questions.json", "s3": "eval/stable_questions.json"},
+    "log": {"local": "log.jsonl", "s3": "logs/log.jsonl"}
+  },
+  "evaluation": {
+    "version": "v12_g2_luna",
+    "compare_with": ["v4_g2_beta0.7", "v11_g2_synonyms"],
+    "chart_versions": ["v2_g2", "v3_g2", "v4_g2_beta0.7", "v11_g2_synonyms", "v12_g2_luna"],
+    "chart_features": {
+      "search by meaning (embedding)": ["v2_g2", "v3_g2", "v4_g2_beta0.7", "v11_g2_synonyms", "v12_g2_luna"],
+      "search by keywords (BM25)": ["v4_g2_beta0.7", "v11_g2_synonyms", "v12_g2_luna"],
+      "time limit: removes recipes": ["v3_g2", "v4_g2_beta0.7", "v11_g2_synonyms", "v12_g2_luna"],
+      "excluded ingredients: removes recipes": ["v3_g2", "v4_g2_beta0.7", "v11_g2_synonyms", "v12_g2_luna"],
+      "excluded cuisines: removes recipes": ["v11_g2_synonyms", "v12_g2_luna"],
+      "wanted ingredients + cuisine: removes the rest": ["v3_g2", "v11_g2_synonyms", "v12_g2_luna"],
+      "wanted ingredients + cuisine: adds points": ["v4_g2_beta0.7"],
+      "filters match exact words only": ["v3_g2", "v4_g2_beta0.7"],
+      "filters match synonyms + closest names in the data": ["v11_g2_synonyms", "v12_g2_luna"],
+      "filters read by gpt-5.4-mini": ["v3_g2", "v4_g2_beta0.7", "v11_g2_synonyms"],
+      "filters read by gpt-6-luna": ["v12_g2_luna"]
+    },
+    "answer_questions": ["q31", "q32", "q33", "q03", "q05", "q34", "q35", "q36"],
+    "answer_rules": {
+      "q31": {
+        "max_minutes": 30,
+        "without": ["chicken", "mutton", "fish", "prawn"]
+      },
+      "q32": {
+        "with": ["paneer"],
+        "without": ["onion"]
+      },
+      "q33": {
+        "without": ["milk", "curd", "yogurt", "cream", "cheese", "paneer"]
+      }
+    },
+    "version_notes": {
+      "v2_g2": "embedding only",
+      "v3_g2": "embedding + strict metadata filter",
+      "v4_g2": "hybrid: embedding + BM25 + RRF, soft filter",
+      "v7_g2_hard": "hybrid: hard filters first, then embedding + BM25 + RRF",
+      "v8_g2_hard_original": "v7, but searches the original question",
+      "v9_g2_hard_plain": "v7, plain English key ingredients only",
+      "v10_g2_vocab": "hard filters on the data's own names, matched by embedding + aliases",
+      "v11_g2_synonyms": "hard filters: ingredient synonyms + closest names, closest cuisines, exclusions, original ingredients column",
+      "v12_g2_luna": "v11 with gpt-6-luna instead of gpt-5.4-mini"
+    }
+  },
+  "tuning": {
+    "betas": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+    "rrf_c": [1, 5, 10, 20, 40, 60, 100],
+    "k": {
+      "cuisine": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "ingredient": [1, 3, 5, 10, 20, 50]
+    }
+  }
+}

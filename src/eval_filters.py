@@ -4,7 +4,7 @@ import pandas as pd
 from pydantic import ValidationError
 from tqdm import tqdm
 
-from generate import extract_alias_filters
+from generate import extract_filters
 from storage import fetch
 
 HARD = ["preparation_time_minutes", "preparation_time_criteria"]  # used directly
@@ -44,13 +44,13 @@ def score_field(field, expected, predicted):
     return tp, fp, len(missing)
 
 
-def run_filters(path="data/golden_filters.json"):
-    with open(fetch(path), "r", encoding="utf-8") as f:
+def run_filters():
+    with open(fetch("golden_filters"), "r", encoding="utf-8") as f:
         golden = json.load(f)
     rows = []
     for q in tqdm(golden, desc="filters"):
         try:
-            predicted = extract_alias_filters(q["question"])
+            predicted = extract_filters(q["question"])
         except ValidationError:
             predicted = None
         valid = predicted is not None

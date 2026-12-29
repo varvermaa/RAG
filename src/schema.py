@@ -15,17 +15,6 @@ class RecipeChunk(BaseModel):
     embedding: list[float] = Field(default_factory=list)
 
 
-class UserQuery(BaseModel):
-    question: str = Field(..., min_length=3, description="The user's cooking question")
-
-
-class RecipeAnswer(BaseModel):
-    answer: str = Field(..., description="Step-by-step instructions")
-    ingredients_needed: list[str] = Field(default_factory=list)
-    source_titles: list[str] = Field(default_factory=list)
-    confidence: float = Field(..., ge=0.0, le=1.0)
-
-
 class EvalLog(BaseModel):
     timestamp: str
     run_id: str
@@ -55,16 +44,7 @@ class EvalLog(BaseModel):
 
 
 class QueryFilter(BaseModel):
-    query: str
-    preparation_time_minutes: int | None = None
-    preparation_time_criteria: Literal["less than", "more than", "exactly"] | None = None
-    key_ingredients: list[str] = Field(default_factory=list)
-    excluded_ingredients: list[str] = Field(default_factory=list)
-    cuisine_type: str | None = None
-
-
-class AliasFilter(BaseModel):
-    # v10: every ingredient and cuisine is a group, the user's word first, then its aliases
+    # one group per ingredient: the main name first, then its synonyms
     query: str
     preparation_time_minutes: int | None = None
     preparation_time_criteria: Literal["less than", "more than", "exactly"] | None = None
