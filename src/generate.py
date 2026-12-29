@@ -2,12 +2,14 @@ from functools import lru_cache
 
 from dotenv import load_dotenv
 from openai import OpenAI
+
+from config import MODELS
 from schema import QueryFilter
 
 
 load_dotenv()
 
-client = OpenAI()
+client = OpenAI(timeout=MODELS["timeout_seconds"])  # the default waits 10 minutes
 
 system_prompt_chat = """You are a recipe chatbot.
 Answer only from the recipes provided explaing to the user in a simple manner what to do.
@@ -20,15 +22,16 @@ system_prompt_meta_data = """You are a query-routing assistant that translates u
 
 ### Fields to fill
 - query: short search text for the dish. Keep wanted ingredients and cuisine. Leave out time limits and excluded ingredients.
-- preparation_time_minutes: time limit in minutes, e.g. "under 1 hour" -> 60
+- preparation_time_minutes: time limit in minutes, e.g. "under 20 minutes" -> 20. Only when the user gives a number or a clear duration. "quick", "fast" or "slow" alone is NOT a time limit -> null.
 - preparation_time_criteria: how to apply the time limit: "less than", "more than" or "exactly". Fill it only when preparation_time_minutes is filled.
-- key_ingredients: every ingredient the user names, even when it is part of the dish name, e.g. "biryani with coconut" -> ["coconut"], "prawn curry" -> ["prawn"]
-- excluded_ingredients: ingredients the user does NOT want, e.g. "no onion" -> ["onion"]
-- cuisine_type: cuisine or region the user names, e.g. "a curry from Andhra" -> "Andhra". Do NOT infer cuisine from the dish.
+- key_ingredients: first ask yourself "What ingredients are there in the question?". Then add one group per ingredient the user names, INCLUDING an ingredient that is part of the dish name. Fix typos and recognise regional words. Start each group with the main ingredient name (the user's own word, spelled correctly), then its synonyms. Base the synonyms on the cuisine style of the question: always the English and Hindi names, plus the name used in that cuisine or region, e.g. "Tamil brinjal curry" -> [["brinjal", "eggplant", "baingan", "kathirikai"]], "gobi paratha" -> [["gobi", "cauliflower"]], "brocoli stir fry" -> [["broccoli"]]. Then add the other common spellings and word forms of these names as used in Indian recipes, singular and plural, e.g. "dried red chili" -> [["dried red chili", "dry red chilli", "dry red chillies", "dried red chillies", "sukhi lal mirch"]]. A synonym is another name for the SAME ingredient, never a related one, e.g. margarine is not a synonym of butter. NEVER make a group for the dish itself or for a vague description, e.g. "palak pakora" -> only the palak group, "khichdi" -> [], "crunchy green salad" -> [].
+- excluded_ingredients: one group per ingredient the user does NOT want, same format and same synonym rules, e.g. "no onion" -> [["onion", "pyaz"]]. An allergy or intolerance is also an exclusion. When the user is allergic to something, or excludes a whole food family, the group must hold the family name and EVERY common ingredient that belongs to it or is made from it, as short separate names in English and Hindi, e.g. "allergic to seafood" -> [["seafood", "fish", "machli", "prawn", "shrimp", "jhinga", "crab", "lobster", "squid", "clam", "mussel", "oyster", "anchovy", "tuna", "salmon"]]
+- cuisine_type: the cuisine or region the user names, followed by other names for it, e.g. "from Gujarat" -> ["Gujarati", "Gujarat"]. Do NOT infer cuisine from the dish. Empty list if none.
+- excluded_cuisines: the cuisines or regions the user does NOT want, same format as cuisine_type, e.g. "anything but Greek" -> ["Greek", "Greece"]. Never put these in cuisine_type. Comparing two cuisines is not excluding one. Empty list if none.
 
 ### Rules
 1. Extract a filter ONLY when the user explicitly states or strongly implies a constraint matching the fields above.
-2. If no constraint applies, set the field to null, or to an empty list for the ingredient fields. Do NOT guess values.
+2. If no constraint applies, set the field to null, or to an empty list for the list fields. Do NOT guess values.
 3. For preparation_time_criteria, map synonyms to the closest option, e.g. "under", "within", "at most" -> "less than"; "over", "at least" -> "more than".
 """
 
@@ -40,8 +43,8 @@ def conversation(question, system_prompt, context=None):
         user_prompt = f"Recipes:{context}\nQuestion: {question}"
 
     response = client.responses.create(
-        model="gpt-5.4-mini",
-        reasoning={"effort": "low"},
+        model=MODELS["llm"],
+        reasoning={"effort": MODELS["reasoning_effort"]},
         input=[{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
     )
     return response.output_text
@@ -50,8 +53,8 @@ def conversation(question, system_prompt, context=None):
 @lru_cache(maxsize=None)
 def extract_filters(question):
     response = client.responses.parse(
-        model="gpt-5.4-mini",
-        reasoning={"effort": "low"},
+        model=MODELS["llm"],
+        reasoning={"effort": MODELS["reasoning_effort"]},
         input=[{"role": "system", "content": system_prompt_meta_data}, {"role": "user", "content": question}],
         text_format=QueryFilter,
     )

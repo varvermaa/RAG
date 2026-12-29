@@ -1,0 +1,43 @@
+{
+  "cuisine_included": {
+    "method": "embedding",
+    "beta": 1,
+    "rrf_c": null,
+    "k": 6,
+    "k_applies_to": "the whole question",
+    "status": "tuned on 50 golden cases: precision 0.20, recall 1.00, MRR 0.97, MAP 0.96"
+  },
+  "cuisine_excluded": {
+    "method": "embedding",
+    "beta": 1,
+    "rrf_c": null,
+    "k": 1,
+    "k_applies_to": "each cuisine word",
+    "status": "only 2 golden cases, not proven yet"
+  },
+  "ingredients_included": {
+    "method": "word match + hybrid (embedding + BM25)",
+    "beta": 0.5,
+    "rrf_c": 1,
+    "k": 5,
+    "k_applies_to": "each ingredient",
+    "status": "word match + 5 names, 32 golden cases: precision 0.94, recall 0.98 (K = 20: 0.71, 0.98)"
+  },
+  "ingredients_excluded": {
+    "method": "word match + hybrid (embedding + BM25)",
+    "beta": 0.5,
+    "rrf_c": 1,
+    "k": 1,
+    "k_applies_to": "each ingredient",
+    "status": "K = 1 on purpose: a wrong name would remove good recipes. 9 golden cases"
+  },
+  "recipe_search": {
+    "method": "hybrid (embedding + BM25)",
+    "beta": 0.7,
+    "rrf_c": 10,
+    "k": 5,
+    "pool": 50,
+    "k_applies_to": "the final recipes",
+    "status": "not tuned yet with the new filters"
+  }
+}
