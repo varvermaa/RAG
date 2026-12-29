@@ -7,6 +7,8 @@ from pydantic import ValidationError
 
 import json
 
+from storage import fetch, push
+
 
 load_dotenv()
 client = OpenAI()
@@ -46,7 +48,7 @@ def embedder(input, embedding_model):
 def build_embeddings():
     embedding_model = "text-embedding-3-small"
 
-    df = extract_data("data/indian_recipes.csv")
+    df = extract_data(fetch("data/indian_recipes.csv"))
     chunks, failed = create_chunks(df)
 
     batch_size = 100
@@ -62,6 +64,7 @@ def build_embeddings():
 
     with open("data/embedded_recipes.json", "w") as f:
         json.dump([c.model_dump() for c in chunks], f)
+    push("data/embedded_recipes.json")
 
 
 if __name__ == "__main__":

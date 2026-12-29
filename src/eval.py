@@ -6,6 +6,7 @@ from pathlib import Path
 from tqdm import tqdm
 
 from schema import EvalLog
+from storage import fetch, push
 
 from app import extract_filters
 from retrieve import select_embedding_retriever, select_filtered_retriever, select_hybrid_retriever
@@ -15,7 +16,7 @@ current_time = datetime.now()
 
 
 def read_golden_dataset(path: str = "data/golden_set.json"):
-    path = Path(path)
+    path = Path(fetch(path))
     with open(path, "r", encoding="utf-8") as f:
         gd = json.load(f)
         return gd
@@ -133,7 +134,9 @@ def simulation(data, k, version, path, retriever=select_embedding_retriever, **p
             )
         )
 
-    with open("log.jsonl", "a", encoding="utf-8") as f:
+    # fetch first: appending to a missing local log would overwrite the S3 history on push
+    with open(fetch("log.jsonl"), "a", encoding="utf-8") as f:
         for log in logs:
             f.write(log.model_dump_json() + "\n")
+    push("log.jsonl")
     return logs

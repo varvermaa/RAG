@@ -2,11 +2,13 @@ import json
 import numpy as np
 import pandas as pd
 
+from storage import fetch
+
 from eval import average_precision_at_k, read_golden_dataset
 
 
 def scorecard(path="log.jsonl", run_id=None, by=("version", "k")):
-    df = pd.read_json(path, lines=True)
+    df = pd.read_json(fetch(path), lines=True)
     if run_id is not None:
         df = df[df["run_id"] == run_id]
 
@@ -117,7 +119,7 @@ SCORE_FIELDS = ["retrieved_scores", "top_score"]
 def inspect(
     version, qtype=None, k=10, section="both", ids=None, path="log.jsonl", golden="data/golden_set_v2.json"
 ):
-    df = pd.read_json(path, lines=True, dtype=False)
+    df = pd.read_json(fetch(path), lines=True, dtype=False)
     df = df[df["version"] == version]
     if k is not None:
         df = df[df["k"] == k]
@@ -160,7 +162,7 @@ METRICS = {
 
 
 def load_versions(old, new, k, path="log.jsonl"):
-    df = pd.read_json(path, lines=True)
+    df = pd.read_json(fetch(path), lines=True)
     df = df[(df["k"] == k) & df["version"].isin([old, new])]
     return df.drop_duplicates(["version", "id"], keep="last")
 
@@ -229,7 +231,7 @@ def version_table(df, versions):
 
 
 def compare_versions(versions, k=5, path="log.jsonl"):
-    df = pd.read_json(path, lines=True)
+    df = pd.read_json(fetch(path), lines=True)
     df = df[(df["k"] == k) & df["version"].isin(versions)]
     df = df.drop_duplicates(["version", "id"], keep="last")
 

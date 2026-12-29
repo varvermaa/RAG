@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write  # lets the job log in to AWS through OIDC, no stored keys
 
 jobs:
   stable-questions:
@@ -17,6 +18,17 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
 
-      # reads log.jsonl only: no API key, no embeddings needed
+      # the eval files live in S3, not in git: download them with the recipe-rag-ci role
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::686333686193:role/recipe-rag-ci
+          aws-region: us-east-2
+
+      - name: Download eval files from S3
+        run: |
+          aws s3 cp s3://recipe-rag-data-686333686193/logs/log.jsonl log.jsonl
+          aws s3 cp s3://recipe-rag-data-686333686193/eval/stable_questions.json tests/stable_questions.json
+
+      # reads log.jsonl only: no OpenAI key, no embeddings needed
       - name: Run fast checks
         run: uv run --only-group dev pytest -q

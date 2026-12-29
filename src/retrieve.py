@@ -8,9 +8,11 @@ from ingest import extract_data, create_chunks, format_text, embedder
 
 import json
 
+from storage import fetch
+
 
 def select_static_retriever():
-    df = extract_data("data/indian_recipes.csv")
+    df = extract_data(fetch("data/indian_recipes.csv"))
     chunks, failed = create_chunks(df)
     clean_text = "\n".join([format_text(i) for i in chunks[:3]])
 
@@ -18,7 +20,7 @@ def select_static_retriever():
 
 
 def select_bm_retriever(input):
-    df = extract_data("data/indian_recipes.csv")
+    df = extract_data(fetch("data/indian_recipes.csv"))
     chunks, failed = create_chunks(df)
     tokenized_corpus = []
     for c in chunks:
@@ -46,7 +48,7 @@ def select_bm_retriever(input):
 
 
 def load_embedded(link):
-    with open(link, "r") as f:
+    with open(fetch(link), "r") as f:
         data_json = json.load(f)
         return data_json
 
